@@ -167,4 +167,19 @@ var link_about = document.getElementById('link-about');
    });
 
 
+
+   // Native click handlers are kept for pointer users; this maps Enter and Space
+   // to the same action for keyboard users on the custom navigation items.
+   [desktop_nav, mobile_nav].forEach(function (nav) {
+      if (!nav) return;
+      nav.addEventListener("keydown", function (event) {
+         var item = event.target.closest('[role="button"]');
+         if (!item || !nav.contains(item)) return;
+         if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            item.click();
+         }
+      });
+   });
+
 })();
