@@ -53,7 +53,7 @@ async function checkHtml(file) {
   const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
   for (const id of duplicates) fail(file + ": duplicate id " + id);
 
-  const tags = [...html.matchAll(/<(?:img|script|link|source|iframe|video|audio)\b[^>]*>/gi)];
+  const tags = [...html.matchAll(/<(?:a|img|script|link|source|iframe|video|audio)\b[^>]*>/gi)];
   for (const [tag] of tags) {
     const src = tag.match(/\bsrc=["']([^"']+)["']/i);
     const href = tag.match(/\bhref=["']([^"']+)["']/i);
@@ -84,8 +84,8 @@ async function checkHtml(file) {
       }
     }
 
-    if (!html.includes('href="#home"') || !html.includes('class="skip-link"')) {
-      fail("index.html: keyboard skip link is missing");
+    if (!html.includes('href="#main-content"') || !html.includes('class="skip-link"') || !/<main\\b[^>]*id=["\']main-content["\'][^>]*tabindex=["\']-1["\']/.test(html)) {
+      fail("index.html: keyboard skip link target is missing or not focusable");
     }
 
     const jsonLd = [...html.matchAll(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
