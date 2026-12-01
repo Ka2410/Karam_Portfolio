@@ -143,7 +143,7 @@ npm run verify
 
 Checks cover local file references, preview assets, SEO metadata, HTML validation, first-party JavaScript lint, syntax, and smoke tests. GitHub Actions runs validation on changes. Lighthouse CI is configured as a separate scheduled/manual audit.
 
-## 🚀 Deployment
+## Deployment
 
 The published site is:
 
