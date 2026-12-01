@@ -52,6 +52,10 @@ This is intentionally a static HTML/CSS/JavaScript project. React or a bundler i
 ├── .github/
 │   └── workflows/
 │       └── quality.yml
+├── .gitignore
+├── .htmlvalidate.json
+├── .lighthouserc.json
+├── .nojekyll
 ├── cv/
 │   └── Karam-Rabie-CV.pdf
 ├── css/
