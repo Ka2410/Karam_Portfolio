@@ -11,7 +11,7 @@ const browserGlobals = Object.fromEntries(
 
 export default [
   {
-    files: ["js/contact.js", "js/custom.js", "js/mobile-ui.js", "js/work.js"],
+    files: ["js/contact.js", "js/custom.js", "js/mobile-ui.js", "js/work.js", "js/menu.js"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "script",
