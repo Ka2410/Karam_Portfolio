@@ -11,19 +11,27 @@ test("homepage includes title, description and canonical URL", async () => {
   const html = await read("index.html");
   assert.match(html, /<title>[^<]+<\/title>/i);
   assert.match(html, /<meta\s+name=["']description["']/i);
-  assert.match(html, /<link\s+rel=["']canonical["']\s+href=["']https:\/\/ka2410\.github\.io\/Karam_Portfolio\//i);
+  assert.match(html, /<link\s+rel=["']canonical["']\s+href=["']https:\/\/ka2410\.github\.io\/Karam_Portfolio\/["']/i);
 });
 
-test("social preview metadata and image are present", async () => {
+test("skip navigation points to a focusable main landmark", async () => {
   const html = await read("index.html");
-  assert.match(html, /og:image/);
-  assert.match(html, /twitter:card["']\s+content=["']summary_large_image/i);
+  assert.match(html, /class=["']skip-link["']\s+href=["']#main-content["']/i);
+  assert.match(html, /<main[^>]+id=["']main-content["'][^>]+tabindex=["']-1["']/i);
+});
+
+test("social preview metadata and 1200x630 PNG are present", async () => {
+  const html = await read("index.html");
+  assert.match(html, /property=["']og:image["']/i);
+  assert.match(html, /name=["']twitter:card["']\s+content=["']summary_large_image["']/i);
   const image = await readFile(resolve(ROOT, "img/og-image.png"));
   assert.ok(image.length > 1000);
   assert.equal(image.subarray(1, 4).toString("ascii"), "PNG");
+  assert.equal(image.readUInt32BE(16), 1200);
+  assert.equal(image.readUInt32BE(20), 630);
 });
 
-test("JSON-LD is valid JSON", async () => {
+test("Person structured data is valid JSON", async () => {
   const html = await read("index.html");
   const match = html.match(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i);
   assert.ok(match, "Person structured data should exist");
@@ -32,16 +40,29 @@ test("JSON-LD is valid JSON", async () => {
   assert.equal(value.jobTitle, "Full-Stack Developer");
 });
 
+test("desktop and mobile navigation expose four keyboard-operable destinations", async () => {
+  const html = await read("index.html");
+  const menu = await read("js/menu.js");
+  assert.equal((html.match(/class="[^"]*desktop-nav-element/g) || []).length, 4);
+  assert.equal((html.match(/class="[^"]*mobile-nav-element/g) || []).length, 4);
+  assert.match(html, /id=["']desktop-nav["'][^>]*aria-label=["']Main navigation["']/i);
+  assert.match(html, /id=["']mobile-nav["'][^>]*aria-label=["']Main navigation["']/i);
+  assert.match(menu, /event\.key === "Enter" \|\| event\.key === " "/);
+  assert.match(menu, /aria-current/);
+  assert.match(menu, /aria-hidden/);
+});
+
 test("404 page is excluded from indexing and links home", async () => {
   const html = await read("404.html");
   assert.match(html, /name=["']robots["']\s+content=["']noindex,follow["']/i);
   assert.match(html, /https:\/\/ka2410\.github\.io\/Karam_Portfolio\//);
 });
 
-test("robots and sitemap reference the published portfolio", async () => {
+test("robots and sitemap reference the published portfolio without blocking 404", async () => {
   const robots = await read("robots.txt");
   const sitemap = await read("sitemap.xml");
   assert.match(robots, /Sitemap:\s*https:\/\/ka2410\.github\.io\/Karam_Portfolio\/sitemap\.xml/);
+  assert.doesNotMatch(robots, /Disallow:\s*\/404\.html/i);
   assert.match(sitemap, /<loc>https:\/\/ka2410\.github\.io\/Karam_Portfolio\/<\/loc>/);
 });
 
@@ -51,4 +72,14 @@ test("contact flow targets the intended WhatsApp number", async () => {
   assert.match(html, /wa\.me\/201211659075/);
   assert.match(script, /201211659075/);
   assert.match(html, /Continue to WhatsApp/);
+});
+
+test("README and third-party attribution guide are present", async () => {
+  const readme = await read("README.md");
+  const attribution = await read("ATTRIBUTIONS.md");
+  assert.match(readme, /## Project structure/);
+  assert.match(readme, /## Run locally/);
+  assert.match(readme, /## Deployment/);
+  assert.match(attribution, /ThemeForest/);
+  assert.match(attribution, /no top-level MIT/i);
 });
