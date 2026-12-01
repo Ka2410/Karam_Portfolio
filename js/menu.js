@@ -84,9 +84,11 @@
     function completeNavigation() {
       pages[previousPage].classList.remove("page--current");
       pages[previousPage].removeAttribute("aria-current");
+      pages[previousPage].setAttribute("aria-hidden", "true");
       currentPage = index;
       nextPage.classList.add("page--current");
       nextPage.setAttribute("aria-current", "page");
+      nextPage.removeAttribute("aria-hidden");
       nextPage.scrollTop = 0;
     }
 
