@@ -53,6 +53,11 @@ async function checkHtml(file) {
   const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
   for (const id of duplicates) fail(file + ": duplicate id " + id);
 
+  const fragmentLinks = [...html.matchAll(/<a\b[^>]*\bhref=["']#([^"']+)["'][^>]*>/gi)];
+  for (const [, targetId] of fragmentLinks) {
+    if (!ids.includes(targetId)) fail(file + ": anchor points to missing id #" + targetId);
+  }
+
   const tags = [...html.matchAll(/<(?:a|img|script|link|source|iframe|video|audio)\b[^>]*>/gi)];
   for (const [tag] of tags) {
     const src = tag.match(/\bsrc=["']([^"']+)["']/i);
@@ -84,7 +89,7 @@ async function checkHtml(file) {
       }
     }
 
-    if (!html.includes('href="#main-content"') || !html.includes('class="skip-link"') || !/<main\\b[^>]*id=["\']main-content["\'][^>]*tabindex=["\']-1["\']/.test(html)) {
+    if (!html.includes('href="#main-content"') || !html.includes('class="skip-link"') || !/<main\b[^>]*id=["']main-content["'][^>]*tabindex=["']-1["']/.test(html)) {
       fail("index.html: keyboard skip link target is missing or not focusable");
     }
 
