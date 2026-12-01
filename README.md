@@ -114,7 +114,7 @@ This is intentionally a static HTML/CSS/JavaScript project. React or a bundler i
 └── sitemap.xml
 ```
 
-## ▶️ Run Locally
+## Run locally
 
 No dependency installation is required for a basic preview.
 
