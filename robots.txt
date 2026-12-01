@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://ka2410.github.io/Karam_Portfolio/sitemap.xml
