@@ -1,170 +1,141 @@
-var desktop_nav = document.getElementById('desktop-nav');
-var mobile_nav = document.getElementById('mobile-nav');
-var link_about = document.getElementById('link-about');
-
-
 (function () {
-   var pages = [].slice.call(document.querySelectorAll('.pages > .page')),
-      currentPage = 0,
+  "use strict";
 
-      revealerOpts = {
-         // the layers are the elements that move from the sides
-         nmbLayers: 3,
-         // bg color of each layer
-         bgcolor: ['#eee', '#ffb400', '#eee'],
-         // effect classname
-         effect: 'anim--effect-3',
-         onStart: function (direction) {
-            var nextPage = pages[currentPage === 0 ? 0 : currentPage];
-            classie.add(nextPage, 'page--animate-' + direction);
-         },
-         onEnd: function (direction) {
-            var nextPage = pages[currentPage === 0 ? pages.length - 1 : 0];
-            nextPage.className = 'page';
-         },
-      };
-   revealer = new Revealer(revealerOpts);
+  var pages = Array.prototype.slice.call(document.querySelectorAll(".pages > .page"));
+  var desktopNav = document.getElementById("desktop-nav");
+  var mobileNav = document.getElementById("mobile-nav");
+  var aboutButton = document.getElementById("link-about");
 
-   var desktop_elements = document.querySelectorAll(".desktop-nav-element");
-   for (var i = 0; i < desktop_elements.length; i++) {
-      desktop_elements[i].addEventListener("click", function () {
-         if (!(this.classList.contains('active'))) {
-            if (document.body.classList.contains('animation-top')) {
-               reveal('top');
-            } else if (document.body.classList.contains('animation-bottom')) {
-               reveal('bottom');
-            } else if (document.body.classList.contains('animation-right')) {
-               reveal('right');
-            } else if (document.body.classList.contains('animation-left')) {
-               reveal('left');
-            } else if (document.body.classList.contains('animation-cornertopleft')) {
-               reveal('cornertopleft');
-            } else if (document.body.classList.contains('animation-cornertopright')) {
-               reveal('cornertopright');
-            } else if (document.body.classList.contains('animation-cornerbottomleft')) {
-               reveal('cornerbottomleft');
-            } else if (document.body.classList.contains('animation-cornerbottomright')) {
-               reveal('cornerbottomright');
-            } else {
-               reveal('top');
-            }
-         }
+  if (!pages.length || !desktopNav || !mobileNav) return;
+
+  var currentPage = pages.findIndex(function (page) {
+    return page.classList.contains("page--current");
+  });
+
+  if (currentPage < 0) currentPage = 0;
+
+  var revealer = typeof window.Revealer === "function"
+    ? new window.Revealer({
+      nmbLayers: 3,
+      bgcolor: ["#eee", "#ffb400", "#eee"],
+      effect: "anim--effect-3",
+      onStart: function (direction) {
+        pages[currentPage].classList.add("page--animate-" + direction);
+      },
+      onEnd: function (direction) {
+        pages[currentPage].classList.remove("page--animate-" + direction);
+      }
+    })
+    : null;
+
+  var directions = [
+    "top",
+    "bottom",
+    "right",
+    "left",
+    "cornertopleft",
+    "cornertopright",
+    "cornerbottomleft",
+    "cornerbottomright"
+  ];
+
+  function getDirection() {
+    for (var i = 0; i < directions.length; i += 1) {
+      if (document.body.classList.contains("animation-" + directions[i])) {
+        return directions[i];
+      }
+    }
+    return "top";
+  }
+
+  function updateNavigation(index) {
+    [
+      { nav: desktopNav, selector: ".desktop-nav-element" },
+      { nav: mobileNav, selector: ".mobile-nav-element" }
+    ].forEach(function (entry) {
+      var items = entry.nav.querySelectorAll(entry.selector);
+      Array.prototype.forEach.call(items, function (item, itemIndex) {
+        var active = itemIndex === index;
+        item.classList.toggle("active", active);
+        if (active) {
+          item.setAttribute("aria-current", "page");
+        } else {
+          item.removeAttribute("aria-current");
+        }
       });
-   }
+    });
+  }
 
-   var mobile_elements = document.querySelectorAll(".mobile-nav-element");
-   for (var i = 0; i < mobile_elements.length; i++) {
-      mobile_elements[i].addEventListener("click", function () {
+  function navigateTo(index) {
+    if (!Number.isInteger(index) || index < 0 || index >= pages.length) return;
+    if (index === currentPage) {
+      updateNavigation(index);
+      return;
+    }
+    if (revealer && revealer.isAnimating) return;
 
-         if (!(this.classList.contains('active'))) {
-            if (document.body.classList.contains('animation-top')) {
-               reveal('top');
-            } else if (document.body.classList.contains('animation-bottom')) {
-               reveal('bottom');
-            } else if (document.body.classList.contains('animation-right')) {
-               reveal('right');
-            } else if (document.body.classList.contains('animation-left')) {
-               reveal('left');
-            } else if (document.body.classList.contains('animation-cornertopleft')) {
-               reveal('cornertopleft');
-            } else if (document.body.classList.contains('animation-cornertopright')) {
-               reveal('cornertopright');
-            } else if (document.body.classList.contains('animation-cornerbottomleft')) {
-               reveal('cornerbottomleft');
-            } else if (document.body.classList.contains('animation-cornerbottomright')) {
-               reveal('cornerbottomright');
-            } else {
-               reveal('top');
-            }
-         }
+    var previousPage = currentPage;
+    var nextPage = pages[index];
+    var direction = getDirection();
 
-         setTimeout(function () {
-            $('#trigger-mobile').toggleClass('show-menu');
-			$('#mobile-nav').toggleClass('hide-list');
-         }, 500);
-         if ((this.classList.contains('home-link'))) {
-            setTimeout(function () {
-               document.body.classList.add('home-page');
-            }, 500);
+    updateNavigation(index);
+    document.body.classList.toggle("home-page", index === 0);
 
-         } else {
-            setTimeout(function () {
-               document.body.classList.remove('home-page');
-            }, 500);
-         }
-      });
-   }
+    function completeNavigation() {
+      pages[previousPage].classList.remove("page--current");
+      pages[previousPage].removeAttribute("aria-current");
+      pages[previousPage].setAttribute("aria-hidden", "true");
+      currentPage = index;
+      nextPage.classList.add("page--current");
+      nextPage.setAttribute("aria-current", "page");
+      nextPage.removeAttribute("aria-hidden");
+      nextPage.scrollTop = 0;
+    }
 
+    if (revealer) {
+      revealer.reveal(direction, 750, completeNavigation);
+    } else {
+      completeNavigation();
+    }
+  }
 
-   function reveal(direction) {
-      var callbackTime = 750,
-         callbackFn = function () {
-            classie.remove(pages[currentPage], 'page--current');
-            currentPage = indexPage;
-            classie.add(pages[indexPage], 'page--current');
+  function bindNavigation(nav, selector) {
+    nav.addEventListener("click", function (event) {
+      var item = event.target.closest(selector);
+      if (!item || !nav.contains(item)) return;
 
-         };
+      var items = Array.prototype.slice.call(nav.querySelectorAll(selector));
+      navigateTo(items.indexOf(item));
+    });
 
-      ex = currentPage;
+    nav.addEventListener("keydown", function (event) {
+      var item = event.target.closest(selector);
+      if (!item || !nav.contains(item)) return;
 
-      revealer.reveal(direction, callbackTime, callbackFn);
-      setTimeout(function () {
-         document.querySelector(".page--current").scrollTop = 0;
-      }, 500);
-   }
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        item.click();
+      }
+    });
+  }
 
-   var indexPage = 0;
+  bindNavigation(desktopNav, ".desktop-nav-element");
+  bindNavigation(mobileNav, ".mobile-nav-element");
 
-   desktop_nav.addEventListener('click', function (e) {
-      var li = e.target.closest('li');
-      var nodes = Array.from(li.closest('ul').children);
-      indexPage = nodes.indexOf(li);
+  if (aboutButton) {
+    aboutButton.addEventListener("click", function () {
+      navigateTo(1);
+    });
+  }
 
-   });
-
-   mobile_nav.addEventListener('click', function (e) {
-      var li = e.target.closest('li');
-      var nodes = Array.from(li.closest('ul').children);
-      indexPage = nodes.indexOf(li);
-   });
-
-   link_about.addEventListener('click', function () {
-
-      indexPage = 1;
-
-         if (document.body.classList.contains('animation-top')) {
-            reveal('top');
-         } else if (document.body.classList.contains('animation-bottom')) {
-            reveal('bottom');
-         } else if (document.body.classList.contains('animation-right')) {
-            reveal('right');
-         } else if (document.body.classList.contains('animation-left')) {
-            reveal('left');
-         } else if (document.body.classList.contains('animation-cornertopleft')) {
-            reveal('cornertopleft');
-         } else if (document.body.classList.contains('animation-cornertopright')) {
-            reveal('cornertopright');
-         } else if (document.body.classList.contains('animation-cornerbottomleft')) {
-            reveal('cornerbottomleft');
-         } else if (document.body.classList.contains('animation-cornerbottomright')) {
-            reveal('cornerbottomright');
-         } else {
-            reveal('top');
-         }
-         var mobile_nav_elements = document.querySelectorAll(".mobile-nav-element");
-         var desktop_nav_elements = document.querySelectorAll(".desktop-nav-element");
-         setTimeout(function () {
-         document.body.classList.remove('home-page');
-         for (var i = 0; i < mobile_nav_elements.length; i++) {
-            mobile_nav_elements[i].classList.remove('active');
-         }
-         for (var j = 0; j < mobile_nav_elements.length; j++) {
-            desktop_nav_elements[j].classList.remove('active');
-         }
-         desktop_nav.querySelector('li:nth-child(2)').classList.add('active');
-         mobile_nav.querySelector('li:nth-child(2)').classList.add('active');
-      }, 500);
-   });
-
-
+  updateNavigation(currentPage);
+  pages.forEach(function (page, index) {
+    if (index === currentPage) {
+      page.setAttribute("aria-current", "page");
+      page.removeAttribute("aria-hidden");
+    } else {
+      page.removeAttribute("aria-current");
+      page.setAttribute("aria-hidden", "true");
+    }
+  });
 })();

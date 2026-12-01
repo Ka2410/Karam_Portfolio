@@ -1,0 +1,35 @@
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# Node and tooling
+node_modules/
+.npm/
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+lighthouse-report/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Temporary and generated files
+*.tmp
+*.temp
+*.bak
+*.orig

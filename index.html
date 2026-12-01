@@ -2,20 +2,59 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>Karam Rabie - Software Engineer</title>
+    <title>Karam Rabie - Full-Stack Developer</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="description" content="Karam Rabie - Software Engineer building web applications, mobile apps and business systems. Based in 10th of Ramadan, Egypt.">
+    <meta name="description" content="Karam Rabie is a Full-Stack Developer building web applications, mobile apps and business systems in Egypt.">
     <meta name="author" content="Karam Rabie">
-    <meta property="og:title" content="Karam Rabie - Software Engineer">
+    <meta name="theme-color" content="#111111">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://ka2410.github.io/Karam_Portfolio/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Karam Rabie Portfolio">
+    <meta property="og:url" content="https://ka2410.github.io/Karam_Portfolio/">
+    <meta property="og:image" content="https://ka2410.github.io/Karam_Portfolio/img/og-image.png">
+    <meta property="og:image:secure_url" content="https://ka2410.github.io/Karam_Portfolio/img/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Karam Rabie, Full-Stack Developer">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Karam Rabie - Full-Stack Developer">
+    <meta name="twitter:description" content="Web applications, mobile apps and business systems.">
+    <meta name="twitter:image" content="https://ka2410.github.io/Karam_Portfolio/img/og-image.png">
+    <meta name="twitter:image:alt" content="Karam Rabie, Full-Stack Developer">
+    <meta property="og:title" content="Karam Rabie - Full-Stack Developer">
     <meta property="og:description" content="Web applications, mobile apps and business systems.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Karam Rabie",
+      "jobTitle": "Full-Stack Developer",
+      "url": "https://ka2410.github.io/Karam_Portfolio/",
+      "email": "mailto:karam.rkaram8@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "10th of Ramadan City",
+        "addressCountry": "EG"
+      },
+      "sameAs": [
+        "https://github.com/Ka2410",
+        "https://instagram.com/ka__2410",
+        "https://www.facebook.com/karam.rabie.177720"
+      ]
+    }
+    </script>
     <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="apple-touch-icon" href="img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Template Google Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Poppins:400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,400i,600,600i,700" rel="stylesheet">
     <!-- Template CSS Files -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="css/component.css" rel="stylesheet">
-    <link href="css/circle.css" rel="stylesheet">
     <link href="css/font-awesome.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
     <link href="css/work.css" rel="stylesheet">
@@ -37,6 +76,7 @@
     <script src="js/modernizr.min.js"></script>
   </head>
   <body class="dark home-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <!-- Live Style Switcher Starts - demo only -->
     <div id="switcher" class="">
       <div class="content-switcher">
@@ -147,26 +187,26 @@
     <!-- Header Starts -->
     <header class="header" id="navbar-collapse-toggle">
       <!-- Fixed Navigation Starts -->
-      <ul id="desktop-nav" class="icon-menu d-none d-lg-block">
-        <li class="icon-box desktop-nav-element active">
+      <ul id="desktop-nav" class="icon-menu d-none d-lg-block" aria-label="Main navigation">
+        <li class="icon-box desktop-nav-element active" role="button" tabindex="0" aria-label="Home" aria-current="page">
           <i class="fa fa-home"></i>
           <div>
             <h2>Home</h2>
           </div>
         </li>
-        <li class="icon-box desktop-nav-element">
+        <li class="icon-box desktop-nav-element" role="button" tabindex="0" aria-label="About">
           <i class="fa fa-user"></i>
           <div>
             <h2>About</h2>
           </div>
         </li>
-        <li class="icon-box desktop-nav-element">
+        <li class="icon-box desktop-nav-element" role="button" tabindex="0" aria-label="Portfolio">
           <i class="fa fa-briefcase"></i>
           <div>
             <h2>Portfolio</h2>
           </div>
         </li>
-        <li class="icon-box desktop-nav-element">
+        <li class="icon-box desktop-nav-element" role="button" tabindex="0" aria-label="Contact">
           <i class="fa fa-envelope-open"></i>
           <div>
             <h2>Contact</h2>
@@ -182,26 +222,26 @@
             <span></span>
             <span></span>
           </div>
-          <ul class="list-unstyled" id="mobile-nav">
-            <li class="mobile-nav-element home-link active">
+          <ul class="list-unstyled" id="mobile-nav" aria-label="Main navigation">
+            <li class="mobile-nav-element home-link active" role="button" tabindex="0" aria-label="Home" aria-current="page">
               <div>
                 <i class="fa fa-home"></i>
                 <span>Home</span>
               </div>
             </li>
-            <li class="mobile-nav-element">
+            <li class="mobile-nav-element" role="button" tabindex="0" aria-label="About">
               <div>
                 <i class="fa fa-user"></i>
                 <span>About</span>
               </div>
             </li>
-            <li class="mobile-nav-element">
+            <li class="mobile-nav-element" role="button" tabindex="0" aria-label="Portfolio">
               <div>
                 <i class="fa fa-folder-open"></i>
                 <span>Portfolio</span>
               </div>
             </li>
-            <li class="mobile-nav-element">
+            <li class="mobile-nav-element" role="button" tabindex="0" aria-label="Contact">
               <div>
                 <i class="fa fa-envelope-open"></i>
                 <span>Contact</span>
@@ -214,14 +254,14 @@
     </header>
     <!-- Header Ends -->
     <!-- Main Content Starts -->
-    <div class="pages">
+    <main class="pages" id="main-content" tabindex="-1">
       <!-- Home Starts -->
       <div class="page page--current" id="home">
         <div class="home">
           <div class="container-fluid main-container container-home p-0">
             <div class="color-block d-none d-lg-block"></div>
             <div class="row home-details-container align-items-center">
-			  <img class="col-lg-4 position-fixed d-none d-lg-block" src="img/dark.jpg" alt="">
+			  <img class="col-lg-4 position-fixed d-none d-lg-block" src="img/dark.jpg" alt="Karam Rabie portrait">
               <div class="col-12 mobile-home d-lg-none">
                 <div class="mh-card">
                   <div class="mh-head">
@@ -231,7 +271,7 @@
                   <div class="mh-photo"><img src="img/img-mobile.jpg" alt="Karam Rabie"></div>
                   <div class="mh-info">
                     <span class="mh-label">Specialization:</span>
-                    <p class="mh-value">Software engineer<br>web, mobile apps &amp; systems</p>
+                    <p class="mh-value">Full-Stack Developer<br>web, mobile apps &amp; business systems</p>
                     <span class="mh-label">Based in:</span>
                     <p class="mh-value">10th of Ramadan, Egypt</p>
                   </div>
@@ -246,14 +286,14 @@
               </div>
               <div class="d-none d-lg-block col-12 col-lg-8 offset-lg-4 home-details text-left text-sm-center text-lg-left">
                 <div>
-                  <img src="img/img-mobile.jpg" class="img-fluid main-img-mobile d-none d-sm-block d-lg-none" alt="my picture">
-                  <h1 class="text-uppercase poppins-font">I'm karam rabie. <span>software engineer</span>
+                  <img src="img/img-mobile.jpg" class="img-fluid main-img-mobile d-none d-sm-block d-lg-none" alt="Portrait of Karam Rabie">
+                  <h1 class="text-uppercase poppins-font">I'm Karam Rabie. <span>Full-Stack Developer</span>
                   </h1>
                   <p class="open-sans-font">I'm a software engineer based in Egypt, designing and building web applications, mobile apps and complete business systems from front-end to back-end. I focus on clean, fast and user-friendly experiences, and I love turning ideas into software that works well and solves real problems.</p>
-                  <a id="link-about" class="button">
+                  <button type="button" id="link-about" class="button">
                     <span class="button-text">more about me</span>
                     <span class="button-icon fa fa-arrow-right"></span>
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>
@@ -282,7 +322,7 @@
                       <h3 class="text-uppercase custom-title mb-0 ft-wt-600">personal infos</h3>
                     </div>
                     <div class="col-12 d-block d-sm-none">
-                      <img src="img/img-mobile.jpg" class="img-fluid main-img-mobile" alt="my picture">
+                      <img src="img/img-mobile.jpg" class="img-fluid main-img-mobile" alt="Portrait of Karam Rabie">
                     </div>
                     <div class="col-6">
                       <ul class="about-list list-unstyled open-sans-font">
@@ -295,12 +335,12 @@
                           <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">Rabie</span>
                         </li>
                         <li>
-                          <span class="title">Age :</span>
-                          <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">21 Years</span>
+                          <span class="title">Experience :</span>
+                          <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">4 Years</span>
                         </li>
                         <li>
-                          <span class="title">Nationality :</span>
-                          <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">Egyptian</span>
+                          <span class="title">Focus :</span>
+                          <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">Full-Stack Development</span>
                         </li>
                         <li>
                           <span class="title">Freelance :</span>
@@ -327,7 +367,7 @@
                           <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">ka__2410</span>
                         </li>
                         <li>
-                          <span class="title">langages :</span>
+                          <span class="title">Languages:</span>
                           <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">Arabic, English</span>
                         </li>
                       </ul>
@@ -367,8 +407,8 @@
                     </div>
                     <div class="col-6">
                       <div class="box-stats">
-                        <h3 class="poppins-font position-relative">21</h3>
-                        <p class="open-sans-font m-0 position-relative text-uppercase">years <span class="d-block">old</span>
+                        <h3 class="poppins-font position-relative">7</h3>
+                        <p class="open-sans-font m-0 position-relative text-uppercase">selected <span class="d-block">projects showcased</span>
                         </p>
                       </div>
                     </div>
@@ -448,31 +488,16 @@
               <!-- Experience & Education Starts -->
               <div class="row">
                 <div class="col-12">
-                  <h3 class="text-uppercase pb-5 mb-0 text-left text-sm-center custom-title ft-wt-600">What I Do <span>&</span> Education </h3>
+                  <h3 class="text-uppercase pb-5 mb-0 text-left text-sm-center custom-title ft-wt-600">Professional Experience <span>&</span> Education</h3>
                 </div>
                 <div class="col-lg-6 m-15px-tb">
                   <div class="resume-box">
                     <ul>
-<li>
-                          <i class="fa fa-globe"></i>
-                        <span class="time open-sans-font text-uppercase">Web</span>
-                        <h5 class="poppins-font text-uppercase">Web Development <span class="place open-sans-font">Software Engineer</span>
-                        </h5>
-                        <p class="open-sans-font">Responsive websites and web applications, front-end and back-end, built for speed and usability.</p>
-                      </li>
-<li>
-                          <i class="fa fa-mobile"></i>
-                        <span class="time open-sans-font text-uppercase">Mobile</span>
-                        <h5 class="poppins-font text-uppercase">Mobile Apps <span class="place open-sans-font">Android &amp; iOS</span>
-                        </h5>
-                        <p class="open-sans-font">Cross-platform mobile applications with clean UI and reliable back-end integration.</p>
-                      </li>
-<li>
-                          <i class="fa fa-cogs"></i>
-                        <span class="time open-sans-font text-uppercase">Systems</span>
-                        <h5 class="poppins-font text-uppercase">Business Systems <span class="place open-sans-font">Companies &amp; Teams</span>
-                        </h5>
-                        <p class="open-sans-font">Management systems, dashboards and custom software that organize and automate day-to-day work.</p>
+                      <li>
+                        <i class="fa fa-briefcase"></i>
+                        <span class="time open-sans-font text-uppercase">4 Years</span>
+                        <h5 class="poppins-font text-uppercase">Freelance Full-Stack Developer <span class="place open-sans-font">Independent Projects</span></h5>
+                        <p class="open-sans-font">Building websites, web applications, mobile experiences, and custom business systems, from frontend implementation through backend integration and delivery.</p>
                       </li>
                     </ul>
                   </div>
@@ -483,9 +508,9 @@
 <li>
                           <i class="fa fa-graduation-cap"></i>
                         <span class="time open-sans-font text-uppercase">Present</span>
-                        <h5 class="poppins-font text-uppercase">Computer Science <span class="place open-sans-font">New Cairo</span>
+                        <h5 class="poppins-font text-uppercase">Computer Science <span class="place open-sans-font">CIS</span>
                         </h5>
-                        <p class="open-sans-font">Currently studying computer science.</p>
+                        <p class="open-sans-font">Currently studying Computer Science at CIS.</p>
                       </li>
                     </ul>
                   </div>
@@ -547,27 +572,32 @@
                 <!-- Left Side Ends -->
                 <!-- Contact Form Starts -->
                 <div class="col-12 col-lg-8">
-                  <form class="contactform" id="contact-form" action="#">
+                  <form class="contactform" id="contact-form" action="#" aria-label="Contact Karam on WhatsApp">
                     <div class="contactform">
                       <div class="row">
                         <div class="col-12 col-md-4">
-                          <input autocomplete="off" type="text" name="name" placeholder="YOUR NAME">
+                          <label class="sr-only" for="contact-name">Your name</label>
+                          <input id="contact-name" autocomplete="name" type="text" name="name" placeholder="YOUR NAME" required aria-required="true">
                         </div>
                         <div class="col-12 col-md-4">
-                          <input autocomplete="off" type="email" name="email" placeholder="YOUR EMAIL">
+                          <label class="sr-only" for="contact-email">Your email</label>
+                          <input id="contact-email" autocomplete="email" type="email" name="email" placeholder="YOUR EMAIL" aria-describedby="contact-email-help">
+                          <span id="contact-email-help" class="sr-only">Optional. Used only if you want a reply by email.</span>
                         </div>
                         <div class="col-12 col-md-4">
-                          <input autocomplete="off" type="text" name="subject" placeholder="YOUR SUBJECT">
+                          <label class="sr-only" for="contact-subject">Subject</label>
+                          <input id="contact-subject" autocomplete="off" type="text" name="subject" placeholder="YOUR SUBJECT">
                         </div>
                         <div class="col-12">
-                          <textarea name="message" placeholder="YOUR MESSAGE"></textarea>
+                          <label class="sr-only" for="contact-message">Your message</label>
+                          <textarea id="contact-message" name="message" placeholder="YOUR MESSAGE" required aria-required="true" minlength="5"></textarea>
                           <button type="submit" class="button">
-                            <span class="button-text">Send Message</span>
+                            <span class="button-text">Continue to WhatsApp</span>
                             <span class="button-icon fa fa-send"></span>
                           </button>
                         </div>
                         <div class="col-12 form-message">
-                          <span class="output_message text-center font-weight-600 text-uppercase"></span>
+                          <span class="output_message text-center font-weight-600 text-uppercase" role="status" aria-live="polite"></span>
                         </div>
                       </div>
                     </div>
@@ -580,19 +610,17 @@
         </div>
       </div>
       <!-- Contact Ends -->
-    </div>
+    </main>
     <!-- Main Content Ends -->
     <!-- Template JS Files -->
     <script src="js/jquery-3.7.1.min.js"></script>
     <script src="js/styleswitcher.js"></script>
-    <script src="js/imagesloaded.pkgd.min.js"></script>
-    <script src="js/masonry.pkgd.min.js"></script>
     <script src="js/classie.js"></script>
     <script src="js/main.js"></script>
-    <script src="js/cbpGridGallery.js"></script>
-    <script src="js/jquery.hoverdir.js"></script>
-	<script src="js/bootstrap.js"></script>
-	<script src="js/popper.min.js"></script>
+    
+    
+	
+	
     <script src="js/menu.js"></script>
     <script src="js/custom.js"></script>
     <script src="js/contact.js"></script>

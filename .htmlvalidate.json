@@ -1,0 +1,15 @@
+{
+  "extends": [
+    "html-validate:standard",
+    "html-validate:document"
+  ],
+  "rules": {
+    "no-inline-style": "off",
+    "void-style": "off",
+    "no-trailing-whitespace": "off",
+    "heading-level": "warn",
+    "no-dup-id": "error",
+    "no-missing-references": "error",
+    "require-sri": "off"
+  }
+}
