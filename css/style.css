@@ -2017,3 +2017,35 @@ body.light .skills-list .skill-tag { border-color: rgba(0,0,0,.15); background: 
 
 .contact .custom-span-contact a { color: inherit; text-decoration: none; }
 .contact .custom-span-contact a:hover { text-decoration: underline; }
+
+
+/* Accessibility: keyboard skip link */
+.skip-link {
+  position: fixed;
+  z-index: 10000;
+  top: 12px;
+  left: 12px;
+  transform: translateY(-180%);
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: #ffb400;
+  color: #111;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .2s ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.button:focus-visible,
+.mobile-nav-element:focus-visible,
+.desktop-nav-element:focus-visible,
+.mh-cta:focus-visible {
+  outline: 3px solid var(--accent, #ffb400);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skip-link { transition: none; }
+}
