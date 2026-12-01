@@ -38,7 +38,7 @@ The portfolio includes an introduction, personal and education information, tech
 | Structure | HTML5 |
 | Styling | CSS3, Bootstrap 4.4.1 |
 | Browser behavior | Vanilla JavaScript, jQuery 3.7.1 |
-| UI utilities | Popper.js 1.x, Modernizr 2.8.0, Font Awesome 4.7 |
+| UI utilities | Modernizr 2.8.0, Font Awesome 4.7 |
 | Project showcase | Custom JavaScript and CSS, Codrops-derived components |
 | Hosting | GitHub Pages |
 | Quality checks | Node.js, ESLint, html-validate, Node test runner, Lighthouse CI |
