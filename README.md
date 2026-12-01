@@ -94,7 +94,7 @@ flowchart TD
 
 This is intentionally a static HTML/CSS/JavaScript project. React or a bundler is not required to run it.
 
-## 🗂️ Repository Map
+## Project structure
 
 ```text
 .
