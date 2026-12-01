@@ -103,7 +103,7 @@ Some live project previews may refuse to load inside an iframe. Use the **Open l
 
 ## Quality checks
 
-Node.js 22 or newer is recommended for repository checks. From the repository root:
+Node.js 24 is used in CI. Node.js 22 or newer is recommended for local repository checks. From the repository root:
 
 ~~~bash
 npm ci
