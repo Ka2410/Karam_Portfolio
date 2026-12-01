@@ -9,6 +9,7 @@
     "no-trailing-whitespace": "off",
     "heading-level": "warn",
     "no-dup-id": "error",
-    "no-missing-references": "error"
+    "no-missing-references": "error",
+    "require-sri": "off"
   }
 }
