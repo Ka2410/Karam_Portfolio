@@ -7,7 +7,7 @@
     "check": "node scripts/check-site.mjs",
     "test": "node --test",
     "validate:html": "npx --yes html-validate@11.24.0 --config .htmlvalidate.json index.html 404.html",
-    "lint": "npx --yes eslint@10.16.0 --config eslint.config.mjs js/contact.js js/custom.js js/mobile-ui.js js/work.js scripts/check-site.mjs tests/site.test.mjs",
+    "lint": "npx --yes eslint@10.16.0 --config eslint.config.mjs js/contact.js js/custom.js js/mobile-ui.js js/work.js js/menu.js scripts/check-site.mjs tests/site.test.mjs",
     "verify": "npm run check && npm test && npm run validate:html && npm run lint"
   }
 }
