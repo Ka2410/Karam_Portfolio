@@ -119,7 +119,7 @@ async function checkCssAssets() {
 
 async function checkWorkPreviews() {
   const work = await read("js/work.js");
-  const projects = [...work.matchAll(/\{n:'([^']+)'[\s\S]*?\bs:'([a-z0-9-]+)'([\s\S]*?)\n\}/g)];
+  const projects = [...work.matchAll(/\{n:'([^']+)',ty:[\s\S]*?\bs:'([a-z0-9-]+)'([\s\S]*?)(?=\n\{n:|\];)/g)];
   if (projects.length < 3) fail("js/work.js: expected at least three configured projects");
 
   // Projects may provide a hosted desktop preview (imgD) and may intentionally
