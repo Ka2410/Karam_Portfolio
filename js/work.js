@@ -29,7 +29,7 @@ var P=[
  d:'A luxury café in Cairo told as an atmosphere: video, ambient sound and a bilingual story, ending in a table reservation confirmed on WhatsApp.',
  k:[['Mood','Video + ambient audio'],['Language','AR / EN'],['Flow','Table reservation']],
  f:['Video hero with sound toggle','K·O·V·A brand story','Menu: coffee, non-coffee, desserts','Reservation by date, time and guests']},
-{n:'Derma Zone',ty:'Healthcare website',ch:'Healthcare',c:'#A7D8CF',b:'#10201E',s:'dz',imgD:'https://dermazone.clinic/storage/settings/hero_lg_69d87891bf227.webp',u:'https://dermazone.clinic/',
+{n:'Derma Zone',ty:'Healthcare website',ch:'Healthcare',c:'#A7D8CF',b:'#10201E',s:'dz',u:'https://dermazone.clinic/',
  d:'A bilingual digital presence for a dermatology, beauty and laser clinic. The experience brings its medical team, treatments, patient results and appointment paths into one clear destination.',
  k:[['Sector','Dermatology & aesthetics'],['Language','AR / EN'],['Conversion','Booking + WhatsApp']],
  f:['Clinic introduction and medical team profiles','Structured catalogue of dermatology, beauty and laser services','Patient results gallery, reviews and FAQs','Appointment requests with direct WhatsApp contact']}];
