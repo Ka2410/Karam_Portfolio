@@ -74,12 +74,13 @@ test("contact flow targets the intended WhatsApp number", async () => {
   assert.match(html, /Continue to WhatsApp/);
 });
 
-test("README and third-party attribution guide are present", async () => {
+test("portfolio-style README and third-party attribution guide are present", async () => {
   const readme = await read("README.md");
   const attribution = await read("ATTRIBUTIONS.md");
-  assert.match(readme, /## Project structure/);
-  assert.match(readme, /## Run locally/);
-  assert.match(readme, /## Deployment/);
+  assert.match(readme, /<a id="selected-work"><\/a>/);
+  assert.match(readme, /### Run locally/);
+  assert.match(readme, /### Verify/);
+  assert.match(readme, /href="ATTRIBUTIONS\.md"/);
   assert.match(attribution, /ThemeForest/);
   assert.match(attribution, /no top-level MIT/i);
 });
