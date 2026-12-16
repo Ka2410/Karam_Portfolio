@@ -75,17 +75,14 @@ The portfolio presents each project as its own visual world. The desktop experie
 
 <table width="100%" cellpadding="8">
   <tr>
-    <td width="50%" valign="top">
+    <td colspan="2" valign="top">
       <a href="https://ka2410.github.io/EGO/"><img src="img/work/ego-d.webp" width="100%" alt="EGO desktop preview"></a>
       <h3>EGO</h3>
       <sub>FASHION STOREFRONT</sub>
       <p>A streetwear store with a character-led experience, interactive look exploration, shopping filters, bag and wishlist.</p>
       <a href="https://ka2410.github.io/EGO/">OPEN LIVE PROJECT ↗</a>
     </td>
-    <td width="50%" valign="top">
-      <p><font color="#999999">DIGITAL COMMERCE</font></p>
-      <p>Product presentation, clear navigation and shopping flows are part of the work showcased across the portfolio.</p>
-    </td>
+
   </tr>
 </table>
 
@@ -116,10 +113,7 @@ The portfolio presents each project as its own visual world. The desktop experie
       <p>A company website built around its work, strengths, services and quote-request journey.</p>
       <a href="https://towertop-eg.com">OPEN LIVE PROJECT ↗</a>
     </td>
-    <td width="50%" valign="top">
-      <p><font color="#999999">PROPERTY & PLACE</font></p>
-      <p>From property discovery to corporate presentation, each project has its own content, visual direction and user journey.</p>
-    </td>
+
   </tr>
 </table>
 
@@ -127,17 +121,14 @@ The portfolio presents each project as its own visual world. The desktop experie
 
 <table width="100%" cellpadding="8">
   <tr>
-    <td width="50%" valign="top">
+    <td colspan="2" valign="top">
       <a href="https://ka2410.github.io/KOVA-CAFE/"><img src="img/work/kova-d.webp" width="100%" alt="KOVA Café desktop preview"></a>
       <h3>KOVA CAFÉ</h3>
       <sub>BRAND EXPERIENCE · AR / EN</sub>
       <p>A café experience shaped by video, ambient sound, brand storytelling, menu browsing and WhatsApp table reservations.</p>
       <a href="https://ka2410.github.io/KOVA-CAFE/">OPEN LIVE PROJECT ↗</a>
     </td>
-    <td width="50%" valign="top">
-      <p><font color="#999999">A PLACE WITH A POINT OF VIEW</font></p>
-      <p>A hospitality website should communicate atmosphere before the visitor even reaches the menu.</p>
-    </td>
+
   </tr>
 </table>
 
@@ -145,17 +136,14 @@ The portfolio presents each project as its own visual world. The desktop experie
 
 <table width="100%" cellpadding="8">
   <tr>
-    <td width="50%" valign="top">
+    <td colspan="2" valign="top">
       <a href="https://dermazone.clinic/"><img src="img/work/dz-d.webp" width="100%" alt="Derma Zone desktop preview"></a>
       <h3>DERMA ZONE</h3>
       <sub>HEALTHCARE WEBSITE · AR / EN</sub>
       <p>A bilingual website for a dermatology, beauty and laser clinic, bringing together the medical team, services, patient results and appointment requests.</p>
       <a href="https://dermazone.clinic/">OPEN LIVE PROJECT ↗</a>
     </td>
-    <td width="50%" valign="top">
-      <p><font color="#999999">CARE · CLARITY · TRUST</font></p>
-      <p>A clear service structure and accessible appointment paths help visitors move from discovery to contact.</p>
-    </td>
+
   </tr>
 </table>
 
