@@ -1,166 +1,177 @@
 <p align="center">
-  <img src="docs/readme-banner.svg" width="100%" alt="Karam Rabie personal portfolio banner" />
+  <img src="docs/readme-banner.svg" width="100%" alt="Karam Rabie | Full-Stack Developer" />
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2500&pause=900&color=F2C14E&center=true&vCenter=true&width=760&lines=A+personal+portfolio;Static+HTML+%2B+CSS+%2B+JavaScript;Designed+to+showcase+real+work" alt="Animated portfolio description" />
+  <a href="https://ka2410.github.io/Karam_Portfolio/"><img src="https://img.shields.io/badge/LIVE_PORTFOLIO-OPEN-8B3DFF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open live portfolio" /></a>
+  <a href="https://github.com/Ka2410/Karam_Portfolio/actions"><img src="https://img.shields.io/badge/QUALITY-CHECKS-242424?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" /></a>
+  <a href="https://wa.me/201211659075"><img src="https://img.shields.io/badge/CONTACT-WHATSAPP-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Contact on WhatsApp" /></a>
 </p>
 
 <p align="center">
-  <a href="https://ka2410.github.io/Karam_Portfolio/"><img src="https://img.shields.io/badge/Live-Portfolio-F2C14E?style=for-the-badge&logo=googlechrome&logoColor=15110a" alt="Live portfolio" /></a>
-  <a href="https://github.com/Ka2410/Karam_Portfolio/actions"><img src="https://img.shields.io/badge/Quality-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="Quality workflow" /></a>
-  <a href="https://wa.me/201211659075"><img src="https://img.shields.io/badge/Contact-WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp" /></a>
-</p>
-
-<p align="center">
-  <a href="https://ka2410.github.io/Karam_Portfolio/">
-    <img src="img/og-image.png" alt="Karam Rabie portfolio website preview" width="100%" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="#-overview">Overview</a> ·
-  <a href="#-experience-map">Experience</a> ·
-  <a href="#-technology">Technology</a> ·
-  <a href="#-run-locally">Run locally</a> ·
-  <a href="#-quality-gates">Quality</a>
+  <strong>Web experiences · Mobile applications · Business systems</strong><br/>
+  <sub>Designed with intention. Built to solve real problems. Presented with personality.</sub>
 </p>
 
 ---
 
-## ✦ Overview
+## The portfolio
 
-This repository contains the source for **Karam Rabie's personal developer portfolio**. It is a static website hosted on GitHub Pages, built to present professional background, technical skills, selected work, and contact options without requiring a backend or frontend build framework.
+I'm **Karam Rabie**, a software developer based in Egypt. I design and build digital products, from polished interfaces to complete business applications.
 
-The site intentionally stays close to the browser platform: HTML, CSS, and JavaScript are enough for the current experience.
+This repository contains the source code for my personal portfolio: a dark, editorial-style experience that brings selected projects, technical capabilities, and ways to connect into one place.
 
-## ✨ Experience Map
+<p align="center">
+  <a href="https://ka2410.github.io/Karam_Portfolio/">
+    <img src="img/og-image.png" width="100%" alt="Preview of the live Karam Rabie portfolio" />
+  </a>
+</p>
 
-| Area | What visitors can do |
+<p align="center">
+  <a href="https://ka2410.github.io/Karam_Portfolio/"><strong>Explore the live portfolio ↗</strong></a>
+</p>
+
+## Selected work
+
+A selection of websites and digital products across different industries. Open each project in the portfolio to explore its presentation and visit the live experience where available.
+
+| Project | Industry | Preview |
+|---|---|---|
+| **MEGAWRAT** | Local marketplace | [Desktop](img/work/mega-d.webp) · [Mobile](img/work/mega-m.webp) |
+| **Human Machines** | Business / technology | [Desktop](img/work/hm-d.webp) · [Mobile](img/work/hm-m.webp) |
+| **EGO** | Commerce | [Desktop](img/work/ego-d.webp) · [Mobile](img/work/ego-m.webp) |
+| **Off Plan** | Real estate | [Desktop](img/work/off-d.webp) · [Mobile](img/work/off-m.webp) |
+| **Alzamiliah** | Business | [Desktop](img/work/alz-d.webp) · [Mobile](img/work/alz-m.webp) |
+| **Tower Top** | Real estate | [Desktop](img/work/tt-d.webp) |
+| **KOVA Café** | Hospitality | [Desktop](img/work/kova-d.webp) · [Mobile](img/work/kova-m.webp) |
+| **Derma Zone** | Healthcare | [Desktop](img/work/dz-d.webp) · [Mobile](img/work/dz-m.webp) |
+
+<p align="center">
+  <img src="img/work/mega-d.webp" width="49%" alt="MEGAWRAT desktop preview" />
+  <img src="img/work/ego-d.webp" width="49%" alt="EGO desktop preview" />
+</p>
+<p align="center">
+  <img src="img/work/kova-d.webp" width="49%" alt="KOVA Café desktop preview" />
+  <img src="img/work/dz-d.webp" width="49%" alt="Derma Zone desktop preview" />
+</p>
+
+## A portfolio with a point of view
+
+The interface uses a dark foundation, strong typography, generous spacing, and a vivid accent system. The appearance switcher lets visitors explore multiple color skins while the project presentation adapts between desktop and mobile previews.
+
+<p align="center">
+  <img src="docs/portfolio-purple.webp" width="32%" alt="Portfolio home in purple accent skin" />
+  <img src="docs/portfolio-gold.webp" width="32%" alt="Portfolio home in gold accent skin" />
+  <img src="docs/portfolio-red.webp" width="32%" alt="Portfolio home in red accent skin" />
+</p>
+<p align="center"><sub>One portfolio identity, three accent directions: purple, gold, and red.</sub></p>
+
+| Core visual choices | What they achieve |
 |---|---|
-| Home | Understand the developer's focus and navigate the portfolio |
-| About | Read background, education, and technical direction |
-| Portfolio | Browse project previews and open project details |
-| Contact | Start a contact flow that prepares a WhatsApp message |
-| CV | Open the downloadable résumé |
-| Appearance | Switch supported color modes and visual skins |
+| Deep charcoal surfaces | Keep attention on content and project imagery |
+| Purple, gold, red and other accent skins | Give the interface personality without changing its structure |
+| Large editorial headings | Make the information hierarchy immediate |
+| Project-specific desktop and mobile previews | Show the work in the context it was designed for |
+| Motion and compact navigation | Keep the experience expressive and easy to explore |
 
-### A closer look
+## What you can explore
 
-<p align="center">
-  <img src="img/work/mega-d.webp" width="48%" alt="MEGAWRAT desktop project preview" />
-  <img src="img/work/ego-d.webp" width="48%" alt="EGO desktop project preview" />
+- **Home:** a clear introduction to my work and engineering focus.
+- **About:** background, education, and technical direction.
+- **Portfolio:** categorized projects with dedicated detail views, screenshots, and live links.
+- **Contact:** a direct contact flow that prepares a WhatsApp message.
+- **CV:** a downloadable résumé.
+- **Appearance:** selectable color skins for a more personal browsing experience.
+
+## Technology
+
+<p>
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=171717" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white" alt="Bootstrap" />
+  <img src="https://img.shields.io/badge/jQuery-0769AD?style=flat-square&logo=jquery&logoColor=white" alt="jQuery" />
+  <img src="https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white" alt="GitHub Pages" />
 </p>
-<p align="center">
-  <img src="img/work/kova-d.webp" width="48%" alt="KOVA desktop project preview" />
-  <img src="img/work/off-d.webp" width="48%" alt="Off Plan desktop project preview" />
-</p>
 
-<details>
-  <summary><strong>More project preview pairs</strong></summary>
-  <p align="center">
-    <img src="img/work/alz-d.webp" width="48%" alt="Alzamiliah desktop project preview" />
-    <img src="img/work/tt-d.webp" width="48%" alt="Tower Top desktop project preview" />
-  </p>
-  <p align="center">
-    <img src="img/work/zay-d.webp" width="48%" alt="Zay project desktop preview" />
-    <img src="img/img-mobile.jpg" width="48%" alt="Portfolio mobile layout preview" />
-  </p>
-</details>
-
-## 🧭 Experience Map
-
-```mermaid
-flowchart TD
-    A[Visitor opens portfolio] --> B[Home and About]
-    B --> C[Browse project cards]
-    C --> D[Open project details]
-    D --> E[Visit live project]
-    B --> F[Contact]
-    F --> G[Prepare WhatsApp message]
-```
-
-## 🧱 Technology
-
-| Layer | Implementation |
+| Layer | Tools |
 |---|---|
 | Structure | HTML5 |
 | Styling | CSS3, Bootstrap 4.4.1 |
-| Browser behavior | Vanilla JavaScript, jQuery 3.7.1 |
-| UI utilities | Modernizr 2.8.0, Font Awesome 4.7 |
-| Project presentation | Custom JavaScript/CSS with documented third-party components |
+| Interactions | Vanilla JavaScript, jQuery 3.7.1 |
+| UI utilities | Modernizr, Font Awesome |
 | Hosting | GitHub Pages |
 | Quality | Node.js, ESLint, html-validate, Node test runner, Lighthouse CI |
 
-This is intentionally a static HTML/CSS/JavaScript project. React or a bundler is not required to run it.
+This is a lightweight static site. There is no application server or frontend build step required for a local preview.
+
+## Run locally
+
+**Requirements:** Python 3 or Node.js.
+
+```bash
+# Option 1: Python
+python -m http.server 8000
+
+# Option 2: Node.js
+npx --yes http-server .
+```
+
+Then open [http://localhost:8000](http://localhost:8000).
+
+Some external projects may block iframe embedding. Use their **Open live** links to visit them directly.
 
 ## Project structure
 
 ```text
 .
-├── .github/workflows/   # Automated quality checks
-├── cv/                  # Downloadable CV
-├── css/                 # Core styles, skins, and work styles
+├── .github/workflows/   # Automated quality workflow
+├── cv/                  # Downloadable résumé
+├── css/                 # Main styles, skins, and portfolio presentation
+├── docs/                # Repository artwork and documentation assets
 ├── fonts/               # Local font assets
 ├── img/
-│   ├── work/            # Desktop/mobile project previews
-│   └── og-image.png     # Social preview image
-├── js/                  # Navigation, contact, and work logic
-├── scripts/             # Static verification
+│   ├── work/            # Desktop and mobile project previews
+│   └── ...              # Profile, social, and interface imagery
+├── js/                  # Navigation, interactions, and project data
+├── scripts/             # Static site verification
 ├── tests/               # Smoke and contract tests
-├── index.html
-├── 404.html
-├── robots.txt
-└── sitemap.xml
+├── index.html           # Portfolio entry point
+└── 404.html             # Custom not-found page
 ```
 
-## Run locally
+## Quality checks
 
-No dependency installation is required for a basic preview.
-
-**Python**
-```bash
-python -m http.server 8000
-```
-
-**Node.js**
-```bash
-npx --yes http-server .
-```
-
-Open http://localhost:8000.
-
-Some live project previews may block iframe embedding. Use the project's **Open live** link to visit those sites directly.
-
-## ✅ Quality Gates
-
-From the repository root:
+Run the full verification suite from the repository root:
 
 ```bash
 npm ci
 npm run verify
 ```
 
-Checks cover local file references, preview assets, SEO metadata, HTML validation, first-party JavaScript lint, syntax, and smoke tests. GitHub Actions runs validation on changes. Lighthouse CI is configured as a separate scheduled/manual audit.
+The checks cover:
+- Local asset and project-preview references
+- SEO metadata and static-site contracts
+- HTML validation
+- JavaScript lint and syntax
+- Automated smoke tests
+
+GitHub Actions runs the quality workflow for repository changes. Lighthouse CI is configured separately for scheduled or manual audits.
 
 ## Deployment
 
-The published site is:
+The published portfolio is available at [ka2410.github.io/Karam_Portfolio](https://ka2410.github.io/Karam_Portfolio/). GitHub Pages serves the static site from the repository's configured publishing source. The quality workflow validates changes; it is separate from the Pages deployment process.
 
-**https://ka2410.github.io/Karam_Portfolio/**
-
-The quality workflow is validation-only; it does not replace the current GitHub Pages publishing source. Review **Settings → Pages** before changing publishing configuration.
-
-## 📜 Credits & Licensing
-
-This repository combines original portfolio content and customizations with a commercial portfolio template and third-party libraries. Licenses are not interchangeable.
-
-See [ATTRIBUTIONS.md](ATTRIBUTIONS.md) for the components identified in the source. No blanket open-source license is granted for the complete repository. Confirm the applicable template license and client-media permissions before reuse.
-
-## 📬 Contact
+## Connect
 
 <p align="center">
-  <a href="https://ka2410.github.io/Karam_Portfolio/"><img src="https://img.shields.io/badge/Website-Visit-F2C14E?style=for-the-badge" alt="Website" /></a>
-  <a href="https://wa.me/201211659075"><img src="https://img.shields.io/badge/WhatsApp-Message-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp" /></a>
-  <a href="https://github.com/Ka2410"><img src="https://img.shields.io/badge/GitHub-Ka2410-171717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile" /></a>
+  <a href="https://ka2410.github.io/Karam_Portfolio/"><img src="https://img.shields.io/badge/PORTFOLIO-8B3DFF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+  <a href="https://github.com/Ka2410"><img src="https://img.shields.io/badge/GITHUB-171717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+  <a href="https://wa.me/201211659075"><img src="https://img.shields.io/badge/WHATSAPP-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp" /></a>
 </p>
+
+<p align="center"><sub>Built and maintained by Karam Rabie · Egypt</sub></p>
+
+---
+
+<sub><strong>Credits & licensing:</strong> This repository combines original portfolio content and customizations with a commercial portfolio template and third-party libraries. Licenses are not interchangeable. See <a href="ATTRIBUTIONS.md">ATTRIBUTIONS.md</a> for identified components. No blanket open-source license is granted for the complete repository. Confirm template and client-media permissions before reuse.</sub>
