@@ -1,6 +1,10 @@
 (function(){
 /* ───────────── DATA ───────────── */
 var P=[
+{n:'Derma Zone',ty:'Healthcare website',ch:'Healthcare',c:'#A7D8CF',b:'#10201E',s:'dz',imgD:'https://dermazone.clinic/storage/settings/hero_lg_69d87891bf227.webp',u:'https://dermazone.clinic/',
+ d:'A bilingual digital presence for a dermatology, beauty and laser clinic. The experience brings its medical team, treatments, patient results and appointment paths into one clear destination.',
+ k:[['Sector','Dermatology & aesthetics'],['Language','AR / EN'],['Conversion','Booking + WhatsApp']],
+ f:['Clinic introduction and medical team profiles','Structured catalogue of dermatology, beauty and laser services','Patient results gallery, reviews and FAQs','Appointment requests with direct WhatsApp contact']},
 {n:'Megawrat',ty:'Web app · PWA',ch:'Apps',c:'#A8FF1F',b:'#14130F',s:'mega',u:'https://megawrat.online',
  d:'A local super-app for 10th of Ramadan City: sell and buy by district, hire rated tradesmen, report lost and found. Installs from the browser, no store.',
  k:[['Coverage','44 districts · 90 blocks'],['Install','PWA, no APK'],['Language','Arabic-first']],
@@ -37,7 +41,7 @@ var wk=root.querySelector('.wk'),rail=root.querySelector('.wk-rail ul'),main=roo
 var N=P.length,pad=function(i){return (i<9?'0':'')+(i+1);};
 var host=function(u){return u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');};
 var st=function(p){return '--p:'+p.c+';--b:'+p.b;};
-var img=function(p,k,alt){return '<img src="img/work/'+p.s+'-'+k+'.webp" alt="'+p.n+' '+alt+'" loading="lazy" decoding="async">';};
+var img=function(p,k,alt){var src=(k==='d'&&p.imgD)?p.imgD:'img/work/'+p.s+'-'+k+'.webp';return '<img src="'+src+'" alt="'+p.n+' '+alt+'" loading="lazy" decoding="async">';};
 
 /* ───────────── RAIL (grouped by category) ───────────── */
 var prev=null,railH='';
@@ -55,7 +59,7 @@ main.innerHTML=P.map(function(p,i){
    '<div class="wk-vis"><div class="wk-frame">'+
      '<div class="wk-ghost">'+p.n.split(' ').join('<br>')+'</div>'+
      '<div class="wk-stage"><div class="wk-win"><div class="wk-bar"><s></s><s></s><s></s><em>'+host(p.u)+'</em></div>'+img(p,'d','desktop')+'</div></div>'+
-     (p.hasM?'<div class="wk-phw">'+img(p,'m','mobile')+'</div>':'<div class="wk-zoom" role="img" aria-label="'+p.n+' detail" style="background-image:url(img/work/'+p.s+'-d.webp);background-position:'+(p.zf||'60% 50%')+'"></div>')+
+     (p.hasM?'<div class="wk-phw">'+img(p,'m','mobile')+'</div>':'<div class="wk-zoom" role="img" aria-label="'+p.n+' detail" style="background-image:url('+(p.imgD||'img/work/'+p.s+'-d.webp')+');background-position:'+(p.zf||'60% 50%')+'"></div>')+
    '</div></div>'+
    '<div class="wk-info">'+
      '<div class="wk-eyebrow">'+p.ch+'<u></u><i>'+p.ty+'</i></div>'+
