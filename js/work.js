@@ -28,11 +28,11 @@ var P=[
 {n:'KOVA Café',ty:'Brand experience',ch:'Hospitality',c:'#D9AE62',b:'#2A080C',s:'kova',zf:'66% 56%',u:'https://ka2410.github.io/KOVA-CAFE/',
  d:'A luxury café in Cairo told as an atmosphere: video, ambient sound and a bilingual story, ending in a table reservation confirmed on WhatsApp.',
  k:[['Mood','Video + ambient audio'],['Language','AR / EN'],['Flow','Table reservation']],
- f:['Video hero with sound toggle','K·O·V·A brand story','Menu: coffee, non-coffee, desserts','Reservation by date, time and guests'],
+ f:['Video hero with sound toggle','K·O·V·A brand story','Menu: coffee, non-coffee, desserts','Reservation by date, time and guests']},
 {n:'Derma Zone',ty:'Healthcare website',ch:'Healthcare',c:'#A7D8CF',b:'#10201E',s:'dz',imgD:'https://dermazone.clinic/storage/settings/hero_lg_69d87891bf227.webp',u:'https://dermazone.clinic/',
  d:'A bilingual digital presence for a dermatology, beauty and laser clinic. The experience brings its medical team, treatments, patient results and appointment paths into one clear destination.',
  k:[['Sector','Dermatology & aesthetics'],['Language','AR / EN'],['Conversion','Booking + WhatsApp']],
- f:['Clinic introduction and medical team profiles','Structured catalogue of dermatology, beauty and laser services','Patient results gallery, reviews and FAQs','Appointment requests with direct WhatsApp contact']}}];
+ f:['Clinic introduction and medical team profiles','Structured catalogue of dermatology, beauty and laser services','Patient results gallery, reviews and FAQs','Appointment requests with direct WhatsApp contact']}];
 /* projects that have a phone screenshot */
 P.forEach(function(p){p.hasM=({mega:1,hm:1,alz:1,ego:1,tt:1,off:1,kova:1})[p.s]||0;});
 
