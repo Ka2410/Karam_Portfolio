@@ -59,6 +59,13 @@ A selection of websites and digital products across different industries. Open e
 
 The interface uses a dark foundation, strong typography, generous spacing, and a vivid accent system. The appearance switcher lets visitors explore multiple color skins while the project presentation adapts between desktop and mobile previews.
 
+<p align="center">
+  <img src="docs/portfolio-purple.webp" width="32%" alt="Portfolio home in purple accent skin" />
+  <img src="docs/portfolio-gold.webp" width="32%" alt="Portfolio home in gold accent skin" />
+  <img src="docs/portfolio-red.webp" width="32%" alt="Portfolio home in red accent skin" />
+</p>
+<p align="center"><sub>One portfolio identity, three accent directions: purple, gold, and red.</sub></p>
+
 | Core visual choices | What they achieve |
 |---|---|
 | Deep charcoal surfaces | Keep attention on content and project imagery |
