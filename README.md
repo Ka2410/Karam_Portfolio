@@ -158,6 +158,10 @@ The checks cover:
 
 GitHub Actions runs the quality workflow for repository changes. Lighthouse CI is configured separately for scheduled or manual audits.
 
+## Deployment
+
+The published portfolio is available at [ka2410.github.io/Karam_Portfolio](https://ka2410.github.io/Karam_Portfolio/). GitHub Pages serves the static site from the repository's configured publishing source. The quality workflow validates changes; it is separate from the Pages deployment process.
+
 ## Connect
 
 <p align="center">
