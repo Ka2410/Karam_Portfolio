@@ -22,6 +22,7 @@
 
 ---
 
+<a id="about"></a>
 <p align="center"><sub>01 / ABOUT</sub></p>
 
 <h2 align="center">ABOUT <font color="#ffb400">ME</font></h2>
@@ -43,6 +44,7 @@ I'm **Karam Rabie**, a Full-Stack Developer based in 10th of Ramadan, Egypt. I w
 
 ---
 
+<a id="selected-work"></a>
 <p align="center"><sub>02 / SELECTED WORK</sub></p>
 
 <h2 align="center">MY <font color="#ffb400">PORTFOLIO</font></h2>
@@ -188,6 +190,7 @@ The verification command runs the site's asset checks, automated tests, HTML val
 
 ---
 
+<a id="contact"></a>
 <p align="center"><sub>04 / CONTACT</sub></p>
 
 <h2 align="center">LET'S <font color="#ffb400">WORK TOGETHER</font></h2>
