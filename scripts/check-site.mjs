@@ -124,7 +124,7 @@ async function checkWorkPreviews() {
 
   // Projects may provide a hosted desktop preview (imgD) and may intentionally
   // omit a mobile preview. Only require local files for previews they use.
-  const mobileKeys = new Set(["mega", "hm", "alz", "ego", "tt", "off", "kova"]);
+  const mobileKeys = new Set(["mega", "hm", "alz", "ego", "tt", "off", "kova", "dz"]);
   for (const [, name, key, config] of projects) {
     const variants = [];
     if (!/\bimgD\s*:/.test(config)) variants.push("d");
