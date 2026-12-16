@@ -1,8 +1,11 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id),canvas=$("scene"),ctx=canvas.getContext("2d");
 const S={energy:86,focus:72,coffee:64,xp:0,level:1,done:2,logs:[],unlocked:["boot"],toast:null};
-const tasks=[["Fix authentication flow",false],["Polish dashboard UI",false],["Optimize API response",false],["Write component tests",false],["Deploy production build",false]];
+const tasks=[["Fix authentication flow",true],["Polish dashboard UI",true],["Optimize API response",false],["Write component tests",false],["Deploy production build",false]];
 const awards=[["boot","⌁","FIRST BOOT","Start the simulation"],["coffee","☕","CAFFEINE MODE","Brew your first coffee"],["ship","↥","SHIP IT","Deploy a build"],["level","✦","LEVEL UP","Reach level two"]];
+const SAVE_KEY="dev-life-simulator-v1";
+try{const saved=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(saved){["energy","focus","coffee","xp","level"].forEach(k=>{if(Number.isFinite(saved[k]))S[k]=saved[k]});if(Array.isArray(saved.unlocked))S.unlocked=saved.unlocked;if(Array.isArray(saved.tasks)&&saved.tasks.length===tasks.length)saved.tasks.forEach((v,i)=>{tasks[i][1]=Boolean(v)})}}catch(e){console.warn("Save data could not be loaded",e)}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({energy:S.energy,focus:S.focus,coffee:S.coffee,xp:S.xp,level:S.level,unlocked:S.unlocked,tasks:tasks.map(t=>t[1])}))}catch(e){console.warn("Save data could not be stored",e)}}
 const clamp=n=>Math.max(0,Math.min(100,n));
 function log(msg,type){S.logs.unshift({msg:msg,type:type||"",time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});S.logs=S.logs.slice(0,5);$("log").innerHTML=S.logs.map(x=>'<div class="entry '+x.type+'"><time>'+x.time+'</time><b>'+x.msg+'</b></div>').join("")}
 function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(S.toast);S.toast=setTimeout(()=>$("toast").classList.remove("show"),1800)}
@@ -43,6 +46,6 @@ hits.length=0;hits.push({x:0,y:-55,rx:78,ry:65,title:"CODE STATION",copy:"The ma
 ctx.restore();$("shift").textContent=night>.58?"NIGHT SHIFT":"DAY SHIFT";$("weathericon").textContent=night>.58?"☾":"☀";$("clock").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}
 canvas.addEventListener("click",e=>{let r=canvas.getBoundingClientRect(),s=Math.min(r.width/760,r.height/440),x=(e.clientX-r.left-r.width/2)/s,y=(e.clientY-r.top-r.height/2-8)/s,h=hits.find(q=>Math.abs(x-q.x)<q.rx&&Math.abs(y-q.y)<q.ry);if(h)inspect(h.title,h.copy,h.read)});
 function frame(t){draw(t/1000);requestAnimationFrame(frame)}
-setInterval(()=>{S.energy=clamp(S.energy-.35);S.focus=clamp(S.focus-.22);S.coffee=clamp(S.coffee-.18);stats()},5000);
+setInterval(()=>{S.energy=clamp(S.energy-.35);S.focus=clamp(S.focus-.22);S.coffee=clamp(S.coffee-.18);stats();save()},5000);
 renderTasks();renderAwards();stats();log("Workspace booted. Simulation is running.","good");log("Developer opened the main project branch.");requestAnimationFrame(frame);
 })();
