@@ -18,7 +18,7 @@ function act(a){if(a==="focus"){let task=tasks.find(t=>!t[1]);if(!task){toast("S
 if(a==="coffee"){S.coffee=clamp(S.coffee+42);S.energy=clamp(S.energy+8);unlock("coffee");log("Fresh coffee brewed. Back to the desk.","good");toast("COFFEE READY")}
 if(a==="break"){S.focus=clamp(S.focus+28);S.energy=clamp(S.energy+13);S.coffee=clamp(S.coffee-7);log("Short break taken. Focus restored.");toast("BREAK COMPLETE")}
 if(a==="deploy"){if(tasks.some(t=>!t[1])){log("Deploy blocked: pending tasks remain.","warn");toast("BUILD BLOCKED · FINISH TASKS");return}xp(45);unlock("ship");log("Production build shipped successfully.","good");toast("DEPLOY SUCCESSFUL");tasks.forEach(t=>t[1]=false);renderTasks()}
-stats()}
+stats();save()}
 document.querySelectorAll("[data-do]").forEach(b=>b.addEventListener("click",()=>act(b.dataset.do)));
 $("clear").addEventListener("click",()=>{S.logs=[];$("log").innerHTML=""});
 document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;let k=e.key.toLowerCase();if(k==="f")act("focus");if(k==="c")act("coffee");if(k==="b")act("break");if(e.key==="Enter")act("deploy");if(e.key==="Escape")closeModal()});
