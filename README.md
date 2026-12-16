@@ -105,7 +105,7 @@ The interface uses a dark foundation, strong typography, generous spacing, and a
 
 This is a lightweight static site. There is no application server or frontend build step required for a local preview.
 
-## Run it locally
+## Run locally
 
 **Requirements:** Python 3 or Node.js.
 
