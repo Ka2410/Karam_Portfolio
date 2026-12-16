@@ -1,32 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="title desc">
-<title id="title">Karam Rabie | Full-Stack Developer</title>
-<desc id="desc">The portfolio's dark visual identity with white typography and its default gold accent.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+<title id="title">Karam Rabie, Full-Stack Developer</title>
+<desc id="desc">A dark portfolio hero with a gold diagonal block, white typography, and a circular navigation motif.</desc>
 <defs>
+  <pattern id="grain" width="44" height="44" patternUnits="userSpaceOnUse">
+    <path d="M44 0H0V44" fill="none" stroke="#fff" stroke-opacity=".035"/>
+  </pattern>
   <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#ffd36a"/>
+    <stop offset="0" stop-color="#ffc94d"/>
     <stop offset="1" stop-color="#ffb400"/>
   </linearGradient>
-  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-    <path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity=".045" stroke-width="1"/>
-  </pattern>
+  <clipPath id="round"><rect width="1200" height="420" rx="24"/></clipPath>
 </defs>
-<rect width="1200" height="330" rx="22" fill="#111111"/>
-<rect width="1200" height="330" rx="22" fill="url(#grid)"/>
-<path d="M0 0H14V330H0Z" fill="url(#gold)"/>
-<path d="M760 0H1200V330H930Z" fill="#171717"/>
-<path d="M760 0H1200V330H930Z" fill="url(#grid)"/>
-<circle cx="1010" cy="165" r="116" fill="none" stroke="#ffb400" stroke-opacity=".18" stroke-width="1"/>
-<circle cx="1010" cy="165" r="88" fill="none" stroke="#ffb400" stroke-opacity=".24" stroke-width="1"/>
-<path d="M905 165H1115" stroke="#ffb400" stroke-opacity=".3"/>
-<path d="M1010 60V270" stroke="#ffb400" stroke-opacity=".3"/>
-<g font-family="Arial, Helvetica, sans-serif">
-  <text x="76" y="78" fill="#ffb400" font-size="14" font-weight="700" letter-spacing="4">PORTFOLIO · EGYPT</text>
-  <text x="72" y="158" fill="#fff" font-size="62" font-weight="800" letter-spacing="-2">KARAM RABIE</text>
-  <rect x="77" y="184" width="56" height="4" rx="2" fill="url(#gold)"/>
-  <text x="76" y="231" fill="#fff" font-size="27" font-weight="700" letter-spacing="1.5">FULL-STACK DEVELOPER</text>
-  <text x="76" y="275" fill="#aaa" font-size="15" letter-spacing="1">WEB APPLICATIONS  ·  MOBILE APPS  ·  BUSINESS SYSTEMS</text>
-  <text x="960" y="154" fill="#ffb400" font-size="54" font-weight="800" text-anchor="middle">KR</text>
-  <text x="1010" y="303" fill="#777" font-size="10" letter-spacing="3" text-anchor="middle">DARK / GOLD</text>
+<g clip-path="url(#round)">
+  <rect width="1200" height="420" fill="#111"/>
+  <rect width="1200" height="420" fill="url(#grain)"/>
+  <path d="M0 0H230L340 420H0Z" fill="url(#gold)"/>
+  <path d="M32 32H585Q620 32 620 67V353Q620 388 585 388H32Z" fill="#050505" opacity=".94"/>
+  <path d="M650 0H1200V420H790Z" fill="#0c0c0c"/>
+  <path d="M650 0H1200V420H790Z" fill="url(#grain)"/>
+  <g font-family="Poppins, Arial, sans-serif">
+    <text x="700" y="108" fill="#ffb400" font-size="17" font-weight="700" letter-spacing="3">━━ &nbsp; I'M KARAM RABIE.</text>
+    <text x="700" y="190" fill="#fff" font-size="62" font-weight="800">FULL-STACK</text>
+    <text x="700" y="260" fill="#fff" font-size="62" font-weight="800">DEVELOPER</text>
+    <path d="M700 300H790" stroke="#ffb400" stroke-width="4" stroke-linecap="round"/>
+    <text x="700" y="344" fill="#c4c4c4" font-size="18">WEB APPLICATIONS · MOBILE APPS</text>
+    <text x="700" y="374" fill="#c4c4c4" font-size="18">BUSINESS SYSTEMS · EGYPT</text>
+  </g>
+  <g transform="translate(1055 205)">
+    <circle r="75" fill="none" stroke="#ffb400" stroke-opacity=".55" stroke-width="2"/>
+    <circle r="55" fill="none" stroke="#ffb400" stroke-opacity=".25"/>
+    <circle r="6" fill="#ffb400"/>
+    <path d="M-96 0H96M0 -96V96" stroke="#ffb400" stroke-opacity=".14"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="418" rx="23" fill="none" stroke="#fff" stroke-opacity=".12"/>
 </g>
-<rect x="1" y="1" width="1198" height="328" rx="21" fill="none" stroke="#fff" stroke-opacity=".12"/>
 </svg>
