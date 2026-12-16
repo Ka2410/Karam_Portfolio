@@ -34,7 +34,7 @@ var P=[
  k:[['Sector','Dermatology & aesthetics'],['Language','AR / EN'],['Conversion','Booking + WhatsApp']],
  f:['Clinic introduction and medical team profiles','Structured catalogue of dermatology, beauty and laser services','Patient results gallery, reviews and FAQs','Appointment requests with direct WhatsApp contact']}];
 /* projects that have a phone screenshot */
-P.forEach(function(p){p.hasM=({mega:1,hm:1,alz:1,ego:1,tt:1,off:1,kova:1})[p.s]||0;});
+P.forEach(function(p){p.hasM=({mega:1,hm:1,alz:1,ego:1,tt:1,off:1,kova:1,dz:1})[p.s]||0;});
 
 var root=document.getElementById('work'),page=document.getElementById('portfolio');if(!root)return;
 var wk=root.querySelector('.wk'),rail=root.querySelector('.wk-rail ul'),main=root.querySelector('.wk-main');
