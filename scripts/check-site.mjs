@@ -119,14 +119,20 @@ async function checkCssAssets() {
 
 async function checkWorkPreviews() {
   const work = await read("js/work.js");
-  const keys = [...work.matchAll(/\bs:'([a-z0-9-]+)'/g)].map((match) => match[1]);
-  const uniqueKeys = [...new Set(keys)];
-  if (uniqueKeys.length < 3) fail("js/work.js: expected at least three configured projects");
+  const projects = [...work.matchAll(/\{n:'([^']+)',ty:[\s\S]*?\bs:'([a-z0-9-]+)'([\s\S]*?)(?=\n\{n:|\];)/g)];
+  if (projects.length < 3) fail("js/work.js: expected at least three configured projects");
 
-  for (const key of uniqueKeys) {
-    for (const variant of ["d", "m"]) {
+  // Projects may provide a hosted desktop preview (imgD) and may intentionally
+  // omit a mobile preview. Only require local files for previews they use.
+  const mobileKeys = new Set(["mega", "hm", "alz", "ego", "tt", "off", "kova"]);
+  for (const [, name, key, config] of projects) {
+    const variants = [];
+    if (!/\bimgD\s*:/.test(config)) variants.push("d");
+    if (mobileKeys.has(key)) variants.push("m");
+
+    for (const variant of variants) {
       const file = "img/work/" + key + "-" + variant + ".webp";
-      if (!(await exists(resolve(ROOT, file)))) fail('Project "' + key + '" is missing ' + file);
+      if (!(await exists(resolve(ROOT, file)))) fail('Project "' + name + '" is missing ' + file);
     }
   }
 }
