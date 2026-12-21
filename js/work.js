@@ -38,7 +38,7 @@ var P=[
  k:[['Language','AR / EN'],['Service','Online sessions'],['Focus','Session enquiries']],
  f:['Brand-led homepage introducing the coach and her approach','Dedicated pages for sessions, programs and reflections','Arabic-first experience with an English language option','Clear session discovery and direct WhatsApp contact']}];
 /* projects that have a phone screenshot */
-P.forEach(function(p){p.hasM=({mega:1,hm:1,alz:1,ego:1,tt:1,off:1,kova:1,dz:1,bn:1})[p.s]||0;});
+P.forEach(function(p){p.hasM=({mega:1,hm:1,alz:1,ego:1,tt:1,off:1,kova:1,dz:1})[p.s]||0;});
 
 var root=document.getElementById('work'),page=document.getElementById('portfolio');if(!root)return;
 var wk=root.querySelector('.wk'),rail=root.querySelector('.wk-rail ul'),main=root.querySelector('.wk-main');
