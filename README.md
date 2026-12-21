@@ -155,7 +155,6 @@ The portfolio presents each project as its own visual world. The desktop experie
   <tr>
     <td width="100%" valign="top">
       <a href="https://benobel.net/"><img src="img/work/bn-d.webp" width="100%" alt="Be Nobel desktop preview"></a>
-      <a href="https://benobel.net/"><img src="img/work/bn-m.webp" width="100%" alt="Be Nobel mobile preview"></a>
       <h3>BE NOBEL</h3>
       <sub>PERSONAL BRAND · COACHING WEBSITE · AR / EN</sub>
       <p>A bilingual website for an emotional-awareness coach, presenting her approach, one-to-one sessions and programs through a calm, brand-led experience. Designed and developed end-to-end as a client project.</p>
