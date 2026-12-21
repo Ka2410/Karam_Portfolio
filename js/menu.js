@@ -19,7 +19,6 @@
   }
 
   var currentPage = pageIndexFromLocation();
-  var initialPage = currentPage;
 
 
   var revealer = typeof window.Revealer === "function"
