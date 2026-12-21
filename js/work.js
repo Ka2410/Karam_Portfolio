@@ -32,9 +32,13 @@ var P=[
 {n:'Derma Zone',ty:'Healthcare website',ch:'Healthcare',c:'#A7D8CF',b:'#10201E',s:'dz',u:'https://dermazone.clinic/',
  d:'A bilingual digital presence for a dermatology, beauty and laser clinic. The experience brings its medical team, treatments, patient results and appointment paths into one clear destination.',
  k:[['Sector','Dermatology & aesthetics'],['Language','AR / EN'],['Conversion','Booking + WhatsApp']],
- f:['Clinic introduction and medical team profiles','Structured catalogue of dermatology, beauty and laser services','Patient results gallery, reviews and FAQs','Appointment requests with direct WhatsApp contact']}];
+ f:['Clinic introduction and medical team profiles','Structured catalogue of dermatology, beauty and laser services','Patient results gallery, reviews and FAQs','Appointment requests with direct WhatsApp contact']},
+{n:'Be Nobel',ty:'Personal brand · Coaching website',ch:'Personal Brand',c:'#C8AD78',b:'#29251E',s:'bn',u:'https://benobel.net/',
+ d:'A bilingual personal-brand website for an emotional-awareness coach. It introduces the coach, explains her one-to-one sessions and programs, and guides visitors toward the right next step.',
+ k:[['Language','AR / EN'],['Service','Online sessions'],['Focus','Session enquiries']],
+ f:['Brand-led homepage introducing the coach and her approach','Dedicated pages for sessions, programs and reflections','Arabic-first experience with an English language option','Clear session discovery and direct WhatsApp contact']}];
 /* projects that have a phone screenshot */
-P.forEach(function(p){p.hasM=({mega:1,hm:1,alz:1,ego:1,tt:1,off:1,kova:1,dz:1})[p.s]||0;});
+P.forEach(function(p){p.hasM=({mega:1,hm:1,alz:1,ego:1,tt:1,off:1,kova:1,dz:1,bn:1})[p.s]||0;});
 
 var root=document.getElementById('work'),page=document.getElementById('portfolio');if(!root)return;
 var wk=root.querySelector('.wk'),rail=root.querySelector('.wk-rail ul'),main=root.querySelector('.wk-main');
