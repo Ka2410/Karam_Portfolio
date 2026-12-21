@@ -63,7 +63,7 @@ main.innerHTML=P.map(function(p,i){
    '<div class="wk-vis"><div class="wk-frame">'+
      '<div class="wk-ghost">'+p.n.split(' ').join('<br>')+'</div>'+
      '<div class="wk-stage"><div class="wk-win"><div class="wk-bar"><s></s><s></s><s></s><em>'+host(p.u)+'</em></div>'+img(p,'d','desktop')+'</div></div>'+
-     (p.hasM?'<div class="wk-phw">'+img(p,'m','mobile')+'</div>':'<div class="wk-zoom" role="img" aria-label="'+p.n+' detail" style="background-image:url('+(p.imgD||'img/work/'+p.s+'-d.webp')+');background-position:'+(p.zf||'60% 50%')+'"></div>')+
+     (p.hasM?'<div class="wk-phw'+(p.s==='bn'?' wk-bn-phone':'')+'">'+img(p,'m','mobile')+'</div>':'<div class="wk-zoom" role="img" aria-label="'+p.n+' detail" style="background-image:url('+(p.imgD||'img/work/'+p.s+'-d.webp')+');background-position:'+(p.zf||'60% 50%')+'"></div>')+
    '</div></div>'+
    '<div class="wk-info">'+
      '<div class="wk-eyebrow">'+p.ch+'<u></u><i>'+p.ty+'</i></div>'+
@@ -83,7 +83,7 @@ feed.innerHTML='<div class="wk-head"><small>Selected work</small><h2>Portfolio</
 P.map(function(p,i){
   var cat='';if(p.ch!==prev){cat='<div class="wk-mcat">'+p.ch+'</div>';prev=p.ch;}
   var win='<div class="wk-mwin'+(p.hasM?'':' solo')+'"><div class="wk-bar"><s></s><s></s><s></s></div>'+img(p,'d','desktop')+'</div>';
-  var ph=p.hasM?'<img class="wk-mph" src="img/work/'+p.s+'-m.webp" alt="'+p.n+' mobile" loading="lazy" decoding="async">':'';
+  var ph=p.hasM?'<img class="wk-mph'+(p.s==='bn'?' wk-bn-phone':'')+'" src="img/work/'+p.s+'-m.webp" alt="'+p.n+' mobile" loading="lazy" decoding="async">':'';
   return cat+'<article class="wk-card" style="'+st(p)+'">'+
     '<div class="wk-atm"><div class="wk-chips"><span class="n">'+pad(i)+' / '+pad(N-1)+'</span><span class="c">'+p.ch+'</span></div>'+
     '<div class="wk-ghost">'+p.n.split(' ')[0]+'</div>'+win+ph+'</div>'+
