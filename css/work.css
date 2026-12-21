@@ -179,5 +179,3 @@ body.light .wk-rail li[data-i]:hover,body.light .wk-rail li[data-i].on{color:#11
   body.light .wk-card{border-color:rgba(0,0,0,.08);box-shadow:0 14px 34px -18px rgba(0,0,0,.4)}
 }
 
-/* Be Nobel: crop the embedded black handset shell to match the clean device previews. */
-.wk-bn-phone img,.wk-mph.wk-bn-phone{clip-path:inset(2.2% 5% 2.2% 5% round 5%);scale:1.11;}
