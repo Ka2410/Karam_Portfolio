@@ -8,11 +8,19 @@
 
   if (!pages.length || !desktopNav || !mobileNav) return;
 
-  var currentPage = pages.findIndex(function (page) {
-    return page.classList.contains("page--current");
-  });
+  function pageFromHash() {
+    var id = window.location.hash.replace(/^#/, "");
+    return pages.findIndex(function (page) { return page.id === id; });
+  }
 
-  if (currentPage < 0) currentPage = 0;
+  function pageIndexFromLocation() {
+    var index = pageFromHash();
+    return index >= 0 ? index : 0;
+  }
+
+  var currentPage = pageIndexFromLocation();
+  var initialPage = currentPage;
+
 
   var revealer = typeof window.Revealer === "function"
     ? new window.Revealer({
@@ -66,10 +74,13 @@
     });
   }
 
-  function navigateTo(index) {
+  function navigateTo(index, updateUrl) {
     if (!Number.isInteger(index) || index < 0 || index >= pages.length) return;
     if (index === currentPage) {
       updateNavigation(index);
+      if (updateUrl !== false && window.location.hash !== "#" + pages[index].id) {
+        window.history.pushState({ page: pages[index].id }, "", "#" + pages[index].id);
+      }
       return;
     }
     if (revealer && revealer.isAnimating) return;
@@ -92,7 +103,11 @@
       nextPage.scrollTop = 0;
     }
 
-    if (revealer) {
+    if (updateUrl !== false && window.location.hash !== "#" + nextPage.id) {
+      window.history.pushState({ page: nextPage.id }, "", "#" + nextPage.id);
+    }
+
+    if (revealer && updateUrl !== false) {
       revealer.reveal(direction, 750, completeNavigation);
     } else {
       completeNavigation();
@@ -129,13 +144,25 @@
   }
 
   updateNavigation(currentPage);
+  document.body.classList.toggle("home-page", currentPage === 0);
   pages.forEach(function (page, index) {
     if (index === currentPage) {
+      page.classList.add("page--current");
       page.setAttribute("aria-current", "page");
       page.removeAttribute("aria-hidden");
     } else {
+      page.classList.remove("page--current");
       page.removeAttribute("aria-current");
       page.setAttribute("aria-hidden", "true");
     }
+  });
+
+  // Keep the active section in the URL so reloads and shared links restore it.
+  if (pageFromHash() < 0) {
+    window.history.replaceState({ page: pages[currentPage].id }, "", "#" + pages[currentPage].id);
+  }
+
+  window.addEventListener("popstate", function () {
+    navigateTo(pageIndexFromLocation(), false);
   });
 })();
