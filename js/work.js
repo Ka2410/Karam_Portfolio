@@ -5,7 +5,7 @@ var P=[
  d:'A local super-app for 10th of Ramadan City: sell and buy by district, hire rated tradesmen, report lost and found. Installs from the browser, no store.',
  k:[['Coverage','44 districts · 90 blocks'],['Install','PWA, no APK'],['Language','Arabic-first']],
  f:['Classifieds by district across 7 categories','Rated services directory with direct contact','Push notifications on Android and iOS','Browse freely, sign in only to post or contact']},
-{n:'IQ Academy',ty:'E-learning platform',ch:'Education',c:'#D5B36A',b:'#211B12',s:'iq',imgD:'https://image.thum.io/get/width/1200/crop/760/noanimate/https://iq.edu.sa/',u:'https://iq.edu.sa/',
+{n:'IQ Academy',ty:'E-learning platform',ch:'Education',c:'#D5B36A',b:'#211B12',s:'iq',imgD:'img/work/iq-d.png',u:'https://iq.edu.sa/',
  d:'A Saudi e-learning platform helping university students access clear course explanations, study bundles and a digital library of translated slides, final reviews and mind maps.',
  k:[['Audience','Saudi university students'],['Content','Courses · study bundles'],['Checkout','Mada · Apple Pay · Tabby · IQ Pay']],
  f:['Browse academic courses and study bundles','Digital library for translated slides, final reviews and mind maps','Instructor profiles and student reviews','FAQ, enrolment and payment journeys']},
@@ -13,7 +13,7 @@ var P=[
  d:'A coaching platform that keeps a client’s diet, training and progress in one place. The system lives behind a secure login, so this is its front door.',
  k:[['Access','Phone sign-in'],['Language','AR / EN'],['Theme','Dark / Light']],
  f:['Phone-number login with remember-me','Password recovery flow','One dashboard for diet, training and progress','Language and theme switch on the login screen']},
-{n:'YAGI Logistics',ty:'Corporate website',ch:'Logistics',c:'#8FB59F',b:'#14231D',s:'yaji',imgD:'https://image.thum.io/get/width/1200/crop/760/noanimate/https://yaji.sa/',u:'https://yaji.sa/',
+{n:'YAGI Logistics',ty:'Corporate website',ch:'Logistics',c:'#8FB59F',b:'#14231D',s:'yaji',imgD:'img/work/yaji-d.png',u:'https://yaji.sa/',
  d:'A Saudi logistics company presenting integrated warehousing, transportation, inventory management and e-commerce fulfilment services through a clear B2B customer journey.',
  k:[['Market','Saudi Arabia'],['Services','Storage · transport · delivery'],['Operations','Fleet · warehouse · orders']],
  f:['Service overview for delivery, fleet and tailored logistics solutions','Four-stage shipment journey from intake to final delivery','Operational capabilities across fleet, warehouse, drivers and orders','Service enquiry and B2B contact paths']},
@@ -46,7 +46,7 @@ var P=[
  k:[['Language','AR / EN'],['Service','Online sessions'],['Focus','Session enquiries']],
  f:['Brand-led homepage introducing the coach and her approach','Dedicated pages for sessions, programs and reflections','Arabic-first experience with an English language option','Clear session discovery and direct WhatsApp contact']}];
 /* projects that have a phone screenshot */
-P.forEach(function(p){p.hasM=({mega:1,hm:1,alz:1,ego:1,tt:1,off:1,kova:1,dz:1,bn:1})[p.s]||0;});
+P.forEach(function(p){p.hasM=({mega:1,hm:1,iq:1,yaji:1,alz:1,ego:1,tt:1,off:1,kova:1,dz:1,bn:1})[p.s]||0;});
 
 var root=document.getElementById('work'),page=document.getElementById('portfolio');if(!root)return;
 var wk=root.querySelector('.wk'),rail=root.querySelector('.wk-rail ul'),main=root.querySelector('.wk-main');
