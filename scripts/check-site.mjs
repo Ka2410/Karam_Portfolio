@@ -71,41 +71,45 @@ async function checkHtml(file) {
     }
   }
 
-  if (file === "index.html") {
-    const required = [
-      /<title>[^<]+<\/title>/i,
-      /<meta\s+name=["']description["']/i,
-      /<link\s+rel=["']canonical["']/i,
-      /<meta\s+property=["']og:image["']/i,
-      /<meta\s+name=["']twitter:card["']/i
-    ];
-    for (const pattern of required) {
-      if (!pattern.test(html)) fail("index.html: missing SEO metadata " + pattern);
-    }
+  const required = [
+    /<title>[^<]+<\\/title>/i,
+    /<meta\\s+name=["']description["']/i,
+    /<link\\s+rel=["']canonical["']/i
+  ];
+  for (const pattern of required) {
+    if (!pattern.test(html)) fail(file + ": missing SEO metadata " + pattern);
+  }
 
-    for (const [tag] of html.matchAll(/<img\b[^>]*>/gi)) {
-      if (!/\balt=["'][^"']*["']/i.test(tag)) {
+  if (file === "index.html" || file.startsWith("projects/")) {
+    for (const pattern of [/<meta\\s+property=["']og:image["']/i, /<meta\\s+name=["']twitter:card["']/i]) {
+      if (!pattern.test(html)) fail(file + ": missing social preview metadata " + pattern);
+    }
+  }
+
+  const jsonLd = [...html.matchAll(/<script\\s+type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  for (const [, json] of jsonLd) {
+    try {
+      JSON.parse(json);
+    } catch {
+      fail(file + ": invalid JSON-LD structured data");
+    }
+  }
+
+  if (file === "index.html") {
+    for (const [tag] of html.matchAll(/<img\\b[^>]*>/gi)) {
+      if (!/\\balt=["'][^"']*["']/i.test(tag)) {
         fail("index.html: image is missing an alt attribute: " + tag.slice(0, 100));
       }
     }
 
-    if (!html.includes('href="#main-content"') || !html.includes('class="skip-link"') || !/<main\b[^>]*id=["']main-content["'][^>]*tabindex=["']-1["']/.test(html)) {
+    if (!html.includes('href="#main-content"') || !html.includes('class="skip-link"') || !/<main\\b[^>]*id=["']main-content["'][^>]*tabindex=["']-1["']/.test(html)) {
       fail("index.html: keyboard skip link target is missing or not focusable");
-    }
-
-    const jsonLd = [...html.matchAll(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
-    for (const [, json] of jsonLd) {
-      try {
-        JSON.parse(json);
-      } catch {
-        fail("index.html: invalid JSON-LD structured data");
-      }
     }
   }
 }
 
 async function checkCssAssets() {
-  const cssFiles = ["css/style.css", "css/work.css", "css/component.css", "css/styleswitcher.css", "css/font-awesome.min.css", "css/bootstrap.min.css"];
+  const cssFiles = ["css/style.css", "css/work.css", "css/case-study.css", "css/component.css", "css/styleswitcher.css", "css/font-awesome.min.css", "css/bootstrap.min.css"];
   for (const file of cssFiles) {
     const css = await read(file);
     const urls = [...css.matchAll(/url\(\s*['"]?([^)'"]+)['"]?\s*\)/gi)].map((match) => match[1]);
@@ -149,7 +153,9 @@ async function checkJavaScriptSyntax() {
 }
 
 async function main() {
-  for (const file of ["index.html", "404.html"]) await checkHtml(file);
+  const allFiles = await listFiles("");
+  const htmlFiles = allFiles.filter((file) => file.endsWith(".html") && (file === "index.html" || file === "404.html" || file.startsWith("projects/")));
+  for (const file of htmlFiles) await checkHtml(file);
   await checkCssAssets();
   await checkWorkPreviews();
   await checkJavaScriptSyntax();
@@ -159,6 +165,9 @@ async function main() {
 
   const sitemap = await read("sitemap.xml");
   if (!sitemap.includes("<loc>" + BASE_URL + "</loc>")) fail("sitemap.xml: canonical portfolio URL is missing");
+  for (const slug of ["iq-academy", "yagi-logistics", "ego", "off-plan", "alzamiliah", "tower-top", "derma-zone", "kova-cafe", "be-nobel", "megawrat", "human-machines"]) {
+    if (!sitemap.includes("<loc>" + BASE_URL + "projects/" + slug + "/</loc>")) fail("sitemap.xml: missing project URL " + slug);
+  }
 
   if (!(await exists(resolve(ROOT, "img/og-image.png")))) fail("Social preview image img/og-image.png is missing");
   if (!(await exists(resolve(ROOT, "README.md")))) fail("README.md is missing");
@@ -171,8 +180,7 @@ async function main() {
     return;
   }
 
-  const allFiles = await listFiles("");
-  console.log("Site checks passed. Checked index.html, 404.html, " + allFiles.length + " repository files, local CSS assets, project previews, SEO metadata, and JavaScript syntax.");
+  console.log("Site checks passed. Checked " + htmlFiles.length + " HTML pages, " + allFiles.length + " repository files, local CSS assets, project previews, SEO metadata, sitemap coverage, and JavaScript syntax.");
 }
 
 await main();
