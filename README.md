@@ -50,20 +50,41 @@ I'm **Karam Rabie**, a Full-Stack Developer based in 10th of Ramadan, Egypt. I w
 <h2 align="center">MY <font color="#ffb400">PORTFOLIO</font></h2>
 <p align="center"><sub>PROJECTS · PRODUCTS · DIGITAL EXPERIENCES</sub></p>
 
-The portfolio presents each project as its own visual world. The desktop experience pairs a large, framed website preview with a concise project story; the project rail groups work by category. The gallery below follows that same case-study approach.
+The portfolio presents each project as its own visual world. The desktop experience pairs a large, framed website preview with a concise project story; the project rail groups work by category. The gallery below follows the same case-study approach and is ordered by product scope and implementation depth.
 
-### 01 — APPS
+### 01 — MEGAWRAT · APPS
 
 <table width="100%" cellpadding="8">
   <tr>
-    <td width="50%" valign="top">
+    <td width="100%" valign="top">
       <a href="https://megawrat.online/"><img src="img/work/mega-d.webp" width="100%" alt="MEGAWRAT desktop preview"></a>
       <h3>MEGAWRAT</h3>
       <sub>LOCAL MARKETPLACE · WEB APP / PWA</sub>
       <p>A local super-app for 10th of Ramadan City: browse classifieds by district, find rated service providers, and report lost and found items.</p>
       <a href="https://megawrat.online/">OPEN LIVE PROJECT ↗</a>
     </td>
-    <td width="50%" valign="top">
+  </tr>
+</table>
+
+### 02 — IQ ACADEMY · EDUCATION
+
+<table width="100%" cellpadding="8">
+  <tr>
+    <td width="100%" valign="top">
+      <a href="https://iq.edu.sa/"><img src="https://image.thum.io/get/width/1200/crop/760/noanimate/https://iq.edu.sa/" width="100%" alt="IQ Academy website preview"></a>
+      <h3>IQ ACADEMY</h3>
+      <sub>E-LEARNING PLATFORM · SAUDI ARABIA</sub>
+      <p>A Saudi e-learning platform for university students, with academic courses, study bundles, instructor profiles and a digital library of translated slides, final reviews and mind maps.</p>
+      <a href="https://iq.edu.sa/">OPEN LIVE PROJECT ↗</a>
+    </td>
+  </tr>
+</table>
+
+### 03 — HUMAN MACHINES · APPS
+
+<table width="100%" cellpadding="8">
+  <tr>
+    <td width="100%" valign="top">
       <a href="https://team-hm.com/login"><img src="img/work/hm-d.webp" width="100%" alt="Human Machines desktop preview"></a>
       <h3>HUMAN MACHINES</h3>
       <sub>MEMBER PLATFORM</sub>
@@ -73,33 +94,67 @@ The portfolio presents each project as its own visual world. The desktop experie
   </tr>
 </table>
 
-### 02 — COMMERCE
+### 04 — YAGI LOGISTICS · LOGISTICS
 
 <table width="100%" cellpadding="8">
   <tr>
-    <td colspan="2" valign="top">
+    <td width="100%" valign="top">
+      <a href="https://yaji.sa/"><img src="https://image.thum.io/get/width/1200/crop/760/noanimate/https://yaji.sa/" width="100%" alt="YAGI Logistics website preview"></a>
+      <h3>YAGI LOGISTICS</h3>
+      <sub>LOGISTICS CORPORATE WEBSITE · SAUDI ARABIA</sub>
+      <p>A Saudi logistics company website presenting integrated warehousing, transportation, inventory management and e-commerce fulfilment services, alongside its shipment workflow and operational technology.</p>
+      <a href="https://yaji.sa/">OPEN LIVE PROJECT ↗</a>
+    </td>
+  </tr>
+</table>
+
+### 05 — EGO · COMMERCE
+
+<table width="100%" cellpadding="8">
+  <tr>
+    <td width="100%" valign="top">
       <a href="https://ka2410.github.io/EGO/"><img src="img/work/ego-d.webp" width="100%" alt="EGO desktop preview"></a>
       <h3>EGO</h3>
       <sub>FASHION STOREFRONT</sub>
       <p>A streetwear store with a character-led experience, interactive look exploration, shopping filters, bag and wishlist.</p>
       <a href="https://ka2410.github.io/EGO/">OPEN LIVE PROJECT ↗</a>
     </td>
-
   </tr>
 </table>
 
-### 03 — REAL ESTATE
+### 06 — OFF PLAN · REAL ESTATE
 
 <table width="100%" cellpadding="8">
   <tr>
-    <td width="50%" valign="top">
+    <td width="100%" valign="top">
       <a href="https://off-plan.sa/"><img src="img/work/off-d.webp" width="100%" alt="Off Plan desktop preview"></a>
       <h3>OFF PLAN</h3>
       <sub>PROPERTY PORTAL · AR / EN</sub>
       <p>A guide to off-plan property in Saudi Arabia, with project discovery, deals, resale listings and enquiry paths.</p>
       <a href="https://off-plan.sa/">OPEN LIVE PROJECT ↗</a>
     </td>
-    <td width="50%" valign="top">
+  </tr>
+</table>
+
+### 07 — DERMA ZONE · HEALTHCARE
+
+<table width="100%" cellpadding="8">
+  <tr>
+    <td width="100%" valign="top">
+      <a href="https://dermazone.clinic/"><img src="img/work/dz-d.webp" width="100%" alt="Derma Zone desktop preview"></a>
+      <h3>DERMA ZONE</h3>
+      <sub>HEALTHCARE WEBSITE · AR / EN</sub>
+      <p>A bilingual website for a dermatology, beauty and laser clinic, bringing together the medical team, services, patient results and appointment requests.</p>
+      <a href="https://dermazone.clinic/">OPEN LIVE PROJECT ↗</a>
+    </td>
+  </tr>
+</table>
+
+### 08 — ALZAMILIAH · REAL ESTATE
+
+<table width="100%" cellpadding="8">
+  <tr>
+    <td width="100%" valign="top">
       <a href="https://alzamiliah.com/ar"><img src="img/work/alz-d.webp" width="100%" alt="Alzamiliah desktop preview"></a>
       <h3>ALZAMILIAH</h3>
       <sub>REAL ESTATE CORPORATE WEBSITE</sub>
@@ -107,49 +162,37 @@ The portfolio presents each project as its own visual world. The desktop experie
       <a href="https://alzamiliah.com/ar">OPEN LIVE PROJECT ↗</a>
     </td>
   </tr>
+</table>
+
+### 09 — TOWER TOP · REAL ESTATE
+
+<table width="100%" cellpadding="8">
   <tr>
-    <td width="50%" valign="top">
+    <td width="100%" valign="top">
       <a href="https://towertop-eg.com"><img src="img/work/tt-d.webp" width="100%" alt="Tower Top desktop preview"></a>
       <h3>TOWER TOP</h3>
       <sub>CONSTRUCTION & FINISHING</sub>
       <p>A company website built around its work, strengths, services and quote-request journey.</p>
       <a href="https://towertop-eg.com">OPEN LIVE PROJECT ↗</a>
     </td>
-
   </tr>
 </table>
 
-### 04 — HOSPITALITY
+### 10 — KOVA CAFÉ · HOSPITALITY
 
 <table width="100%" cellpadding="8">
   <tr>
-    <td colspan="2" valign="top">
+    <td width="100%" valign="top">
       <a href="https://ka2410.github.io/KOVA-CAFE/"><img src="img/work/kova-d.webp" width="100%" alt="KOVA Café desktop preview"></a>
       <h3>KOVA CAFÉ</h3>
       <sub>BRAND EXPERIENCE · AR / EN</sub>
       <p>A café experience shaped by video, ambient sound, brand storytelling, menu browsing and WhatsApp table reservations.</p>
       <a href="https://ka2410.github.io/KOVA-CAFE/">OPEN LIVE PROJECT ↗</a>
     </td>
-
   </tr>
 </table>
 
-### 05 — HEALTHCARE
-
-<table width="100%" cellpadding="8">
-  <tr>
-    <td colspan="2" valign="top">
-      <a href="https://dermazone.clinic/"><img src="img/work/dz-d.webp" width="100%" alt="Derma Zone desktop preview"></a>
-      <h3>DERMA ZONE</h3>
-      <sub>HEALTHCARE WEBSITE · AR / EN</sub>
-      <p>A bilingual website for a dermatology, beauty and laser clinic, bringing together the medical team, services, patient results and appointment requests.</p>
-      <a href="https://dermazone.clinic/">OPEN LIVE PROJECT ↗</a>
-    </td>
-
-  </tr>
-</table>
-
-### 06 — PERSONAL BRAND
+### 11 — BE NOBEL · PERSONAL BRAND
 
 <table width="100%" cellpadding="8">
   <tr>
@@ -185,20 +228,20 @@ This repository is the source for the portfolio website. It is a static site and
 
 ### Run locally
 
-```bash
+\`\`\`bash
 git clone https://github.com/Ka2410/Karam_Portfolio.git
 cd Karam_Portfolio
 python -m http.server 8000
-```
+\`\`\`
 
-Open `http://localhost:8000`.
+Open \`http://localhost:8000\`.
 
 ### Verify
 
-```bash
+\`\`\`bash
 npm ci
 npm run verify
-```
+\`\`\`
 
 The verification command runs the site's asset checks, automated tests, HTML validation and JavaScript linting.
 
