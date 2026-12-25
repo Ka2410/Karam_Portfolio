@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://ka2410.github.io/Karam_Portfolio/</loc>
-  </url>
+  <url><loc>https://ka2410.github.io/Karam_Portfolio/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ka2410.github.io/Karam_Portfolio/projects/iq-academy/</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ka2410.github.io/Karam_Portfolio/projects/yagi-logistics/</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ka2410.github.io/Karam_Portfolio/projects/ego/</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ka2410.github.io/Karam_Portfolio/projects/off-plan/</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ka2410.github.io/Karam_Portfolio/projects/alzamiliah/</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ka2410.github.io/Karam_Portfolio/projects/tower-top/</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ka2410.github.io/Karam_Portfolio/projects/derma-zone/</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ka2410.github.io/Karam_Portfolio/projects/kova-cafe/</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ka2410.github.io/Karam_Portfolio/projects/be-nobel/</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ka2410.github.io/Karam_Portfolio/projects/megawrat/</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ka2410.github.io/Karam_Portfolio/projects/human-machines/</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
 </urlset>
