@@ -228,20 +228,20 @@ This repository is the source for the portfolio website. It is a static site and
 
 ### Run locally
 
-\`\`\`bash
+```bash
 git clone https://github.com/Ka2410/Karam_Portfolio.git
 cd Karam_Portfolio
 python -m http.server 8000
-\`\`\`
+```
 
-Open \`http://localhost:8000\`.
+Open `http://localhost:8000`.
 
 ### Verify
 
-\`\`\`bash
+```bash
 npm ci
 npm run verify
-\`\`\`
+```
 
 The verification command runs the site's asset checks, automated tests, HTML validation and JavaScript linting.
 
