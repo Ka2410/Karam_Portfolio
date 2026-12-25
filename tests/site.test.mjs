@@ -25,7 +25,7 @@ test("social preview uses a real screenshot of the published portfolio", async (
   const screenshotUrl = "https://image.thum.io/get/width/1200/crop/630/noanimate/https://ka2410.github.io/Karam_Portfolio/";
   assert.match(html, /property=["']og:image["']/i);
   assert.ok(html.includes(screenshotUrl), "Open Graph image should be a screenshot of the live portfolio");
-  assert.ok(html.includes(screenshotUrl), "Twitter image should use the same real portfolio screenshot");
+  assert.match(html, /name=["\']twitter:image["\'] content=["\']https:\/\/image\.thum\.io\/get\/width\/1200\/crop\/630\/noanimate\/https:\/\/ka2410\.github\.io\/Karam_Portfolio\//i);
   assert.match(html, /name=["']twitter:card["']\s+content=["']summary_large_image["']/i);
   assert.match(html, /og:image:alt["'] content=["']Real website screenshot/i);
   const fallback = await readFile(resolve(ROOT, "img/og-image.png"));
