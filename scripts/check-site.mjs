@@ -72,21 +72,21 @@ async function checkHtml(file) {
   }
 
   const required = [
-    /<title>[^<]+<\\/title>/i,
-    /<meta\\s+name=["']description["']/i,
-    /<link\\s+rel=["']canonical["']/i
+    /<title>[^<]+<\/title>/i,
+    /<meta\s+name=["']description["']/i,
+    /<link\s+rel=["']canonical["']/i
   ];
   for (const pattern of required) {
     if (!pattern.test(html)) fail(file + ": missing SEO metadata " + pattern);
   }
 
   if (file === "index.html" || file.startsWith("projects/")) {
-    for (const pattern of [/<meta\\s+property=["']og:image["']/i, /<meta\\s+name=["']twitter:card["']/i]) {
+    for (const pattern of [/<meta\s+property=["']og:image["']/i, /<meta\s+name=["']twitter:card["']/i]) {
       if (!pattern.test(html)) fail(file + ": missing social preview metadata " + pattern);
     }
   }
 
-  const jsonLd = [...html.matchAll(/<script\\s+type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  const jsonLd = [...html.matchAll(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   for (const [, json] of jsonLd) {
     try {
       JSON.parse(json);
@@ -96,13 +96,13 @@ async function checkHtml(file) {
   }
 
   if (file === "index.html") {
-    for (const [tag] of html.matchAll(/<img\\b[^>]*>/gi)) {
-      if (!/\\balt=["'][^"']*["']/i.test(tag)) {
+    for (const [tag] of html.matchAll(/<img\b[^>]*>/gi)) {
+      if (!/\balt=["'][^"']*["']/i.test(tag)) {
         fail("index.html: image is missing an alt attribute: " + tag.slice(0, 100));
       }
     }
 
-    if (!html.includes('href="#main-content"') || !html.includes('class="skip-link"') || !/<main\\b[^>]*id=["']main-content["'][^>]*tabindex=["']-1["']/.test(html)) {
+    if (!html.includes('href="#main-content"') || !html.includes('class="skip-link"') || !/<main\b[^>]*id=["']main-content["'][^>]*tabindex=["']-1["']/.test(html)) {
       fail("index.html: keyboard skip link target is missing or not focusable");
     }
   }
