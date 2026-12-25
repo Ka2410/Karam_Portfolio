@@ -5,14 +5,14 @@ var P=[
  d:'A local super-app for 10th of Ramadan City: sell and buy by district, hire rated tradesmen, report lost and found. Installs from the browser, no store.',
  k:[['Coverage','44 districts · 90 blocks'],['Install','PWA, no APK'],['Language','Arabic-first']],
  f:['Classifieds by district across 7 categories','Rated services directory with direct contact','Push notifications on Android and iOS','Browse freely, sign in only to post or contact']},
-{n:'IQ Academy',ty:'E-learning platform',ch:'Education',c:'#D5B36A',b:'#211B12',s:'iq',imgD:'img/work/iq-d.png',u:'https://iq.edu.sa/',
- d:'A Saudi e-learning platform helping university students access clear course explanations, study bundles and a digital library of translated slides, final reviews and mind maps.',
- k:[['Audience','Saudi university students'],['Content','Courses · study bundles'],['Checkout','Mada · Apple Pay · Tabby · IQ Pay']],
- f:['Browse academic courses and study bundles','Digital library for translated slides, final reviews and mind maps','Instructor profiles and student reviews','FAQ, enrolment and payment journeys']},
 {n:'Human Machines',ty:'Member platform',ch:'Apps',c:'#FF1D37',b:'#0D0D0F',s:'hm',zf:'84% 50%',u:'https://team-hm.com/login',
  d:'A coaching platform that keeps a client’s diet, training and progress in one place. The system lives behind a secure login, so this is its front door.',
  k:[['Access','Phone sign-in'],['Language','AR / EN'],['Theme','Dark / Light']],
  f:['Phone-number login with remember-me','Password recovery flow','One dashboard for diet, training and progress','Language and theme switch on the login screen']},
+{n:'IQ Academy',ty:'E-learning platform',ch:'Education',c:'#D5B36A',b:'#211B12',s:'iq',imgD:'img/work/iq-d.png',u:'https://iq.edu.sa/',
+ d:'A Saudi e-learning platform helping university students access clear course explanations, study bundles and a digital library of translated slides, final reviews and mind maps.',
+ k:[['Audience','Saudi university students'],['Content','Courses · study bundles'],['Checkout','Mada · Apple Pay · Tabby · IQ Pay']],
+ f:['Browse academic courses and study bundles','Digital library for translated slides, final reviews and mind maps','Instructor profiles and student reviews','FAQ, enrolment and payment journeys']},
 {n:'YAGI Logistics',ty:'Corporate website',ch:'Logistics',c:'#8FB59F',b:'#14231D',s:'yaji',imgD:'img/work/yaji-d.png',u:'https://yaji.sa/',
  d:'A Saudi logistics company presenting integrated warehousing, transportation, inventory management and e-commerce fulfilment services through a clear B2B customer journey.',
  k:[['Market','Saudi Arabia'],['Services','Storage · transport · delivery'],['Operations','Fleet · warehouse · orders']],
@@ -25,10 +25,6 @@ var P=[
  d:'A guide to off-plan property in Saudi Arabia. Search projects, see deals and resale listings, and send an enquiry. Mobile apps are announced next.',
  k:[['Market','Saudi Arabia'],['Language','AR / EN'],['Next','iOS + Android']],
  f:['Search by price, area and sale or rent','Map view and project cards','Deals and Resale sections','Off Plan+ request form and floating call / WhatsApp']},
-{n:'Derma Zone',ty:'Healthcare website',ch:'Healthcare',c:'#A7D8CF',b:'#10201E',s:'dz',u:'https://dermazone.clinic/',
- d:'A bilingual digital presence for a dermatology, beauty and laser clinic. The experience brings its medical team, treatments, patient results and appointment paths into one clear destination.',
- k:[['Sector','Dermatology & aesthetics'],['Language','AR / EN'],['Conversion','Booking + WhatsApp']],
- f:['Clinic introduction and medical team profiles','Structured catalogue of dermatology, beauty and laser services','Patient results gallery, reviews and FAQs','Appointment requests with direct WhatsApp contact']},
 {n:'Alzamiliah',ty:'Corporate website',ch:'Real estate',c:'#D79A68',b:'#2A1A14',s:'alz',u:'https://alzamiliah.com/ar',
  d:'The site of a Saudi real-estate development and investment company. It opens on a rendered aerial of its own project, then shows live availability.',
  k:[['Hero','Cinematic video'],['Projects','6 listed'],['Language','AR / EN']],
@@ -37,6 +33,10 @@ var P=[
  d:'A website for a construction and finishing company. It sells craft first: a full-bleed luxury interior, then the company profile, strengths and services.',
  k:[['Sector','Construction & finishing'],['Language','EN / AR'],['Goal','Request a quote']],
  f:['Full-bleed hero: “We build the details”','Menus: profile, advantages, core strengths, services','Request-a-quote and Consult-our-experts calls to action','Floating WhatsApp, Facebook, TikTok, Instagram and email on mobile']},
+{n:'Derma Zone',ty:'Healthcare website',ch:'Healthcare',c:'#A7D8CF',b:'#10201E',s:'dz',u:'https://dermazone.clinic/',
+ d:'A bilingual digital presence for a dermatology, beauty and laser clinic. The experience brings its medical team, treatments, patient results and appointment paths into one clear destination.',
+ k:[['Sector','Dermatology & aesthetics'],['Language','AR / EN'],['Conversion','Booking + WhatsApp']],
+ f:['Clinic introduction and medical team profiles','Structured catalogue of dermatology, beauty and laser services','Patient results gallery, reviews and FAQs','Appointment requests with direct WhatsApp contact']},
 {n:'KOVA Café',ty:'Brand experience',ch:'Hospitality',c:'#D9AE62',b:'#2A080C',s:'kova',zf:'66% 56%',u:'https://ka2410.github.io/KOVA-CAFE/',
  d:'A luxury café in Cairo told as an atmosphere: video, ambient sound and a bilingual story, ending in a table reservation confirmed on WhatsApp.',
  k:[['Mood','Video + ambient audio'],['Language','AR / EN'],['Flow','Table reservation']],
@@ -44,7 +44,8 @@ var P=[
 {n:'Be Nobel',ty:'Personal brand · Coaching website',ch:'Personal Brand',c:'#C8AD78',b:'#29251E',s:'bn',u:'https://benobel.net/',
  d:'A bilingual personal-brand website for an emotional-awareness coach. It introduces the coach, explains her one-to-one sessions and programs, and guides visitors toward the right next step.',
  k:[['Language','AR / EN'],['Service','Online sessions'],['Focus','Session enquiries']],
- f:['Brand-led homepage introducing the coach and her approach','Dedicated pages for sessions, programs and reflections','Arabic-first experience with an English language option','Clear session discovery and direct WhatsApp contact']}];
+ f:['Brand-led homepage introducing the coach and her approach','Dedicated pages for sessions, programs and reflections','Arabic-first experience with an English language option','Clear session discovery and direct WhatsApp contact']}
+];
 /* projects that have a phone screenshot */
 P.forEach(function(p){p.hasM=({mega:1,hm:1,iq:1,yaji:1,alz:1,ego:1,tt:1,off:1,kova:1,dz:1,bn:1})[p.s]||0;});
 
