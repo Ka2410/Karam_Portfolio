@@ -22,7 +22,7 @@ document.addEventListener("click", function (event) {
   if (!block || !block.animate) return;
 
   block.animate([{ translate: "-40vw 0" }, { translate: "0 0" }], {
-    duration: 1200,
+    duration: 800,
     easing: "cubic-bezier(.22, 1, .36, 1)"
   });
 });
