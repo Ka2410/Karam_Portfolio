@@ -1,14 +1,6 @@
 (function(){
 /* ───────────── DATA ───────────── */
 var P=[
-{n:'Megawrat',ty:'Web app · PWA',ch:'Apps',c:'#A8FF1F',b:'#14130F',s:'mega',u:'https://megawrat.online',
- d:'A local super-app for 10th of Ramadan City: sell and buy by district, hire rated tradesmen, report lost and found. Installs from the browser, no store.',
- k:[['Coverage','44 districts · 90 blocks'],['Install','PWA, no APK'],['Language','Arabic-first']],
- f:['Classifieds by district across 7 categories','Rated services directory with direct contact','Push notifications on Android and iOS','Browse freely, sign in only to post or contact']},
-{n:'Human Machines',ty:'Member platform',ch:'Apps',c:'#FF1D37',b:'#0D0D0F',s:'hm',zf:'84% 50%',u:'https://team-hm.com/login',
- d:'A coaching platform that keeps a client’s diet, training and progress in one place. The system lives behind a secure login, so this is its front door.',
- k:[['Access','Phone sign-in'],['Language','AR / EN'],['Theme','Dark / Light']],
- f:['Phone-number login with remember-me','Password recovery flow','One dashboard for diet, training and progress','Language and theme switch on the login screen']},
 {n:'IQ Academy',ty:'E-learning platform',ch:'Education',c:'#30318F',b:'#17172F',s:'iq',imgD:'img/work/iq-d.png',u:'https://iq.edu.sa/',
  d:'A Saudi e-learning platform helping university students access clear course explanations, study bundles and a digital library of translated slides, final reviews and mind maps.',
  k:[['Audience','Saudi university students'],['Content','Courses · study bundles'],['Checkout','Mada · Apple Pay · Tabby · IQ Pay']],
@@ -44,7 +36,16 @@ var P=[
 {n:'Be Nobel',ty:'Personal brand · Coaching website',ch:'Personal Brand',c:'#C8AD78',b:'#29251E',s:'bn',u:'https://benobel.net/',
  d:'A bilingual personal-brand website for an emotional-awareness coach. It introduces the coach, explains her one-to-one sessions and programs, and guides visitors toward the right next step.',
  k:[['Language','AR / EN'],['Service','Online sessions'],['Focus','Session enquiries']],
- f:['Brand-led homepage introducing the coach and her approach','Dedicated pages for sessions, programs and reflections','Arabic-first experience with an English language option','Clear session discovery and direct WhatsApp contact']}
+ f:['Brand-led homepage introducing the coach and her approach','Dedicated pages for sessions, programs and reflections','Arabic-first experience with an English language option','Clear session discovery and direct WhatsApp contact']},
+{n:'Megawrat',ty:'Web app · PWA',ch:'Apps',c:'#A8FF1F',b:'#14130F',s:'mega',u:'https://megawrat.online',
+ d:'A local super-app for 10th of Ramadan City: sell and buy by district, hire rated tradesmen, report lost and found. Installs from the browser, no store.',
+ k:[['Coverage','44 districts · 90 blocks'],['Install','PWA, no APK'],['Language','Arabic-first']],
+ f:['Classifieds by district across 7 categories','Rated services directory with direct contact','Push notifications on Android and iOS','Browse freely, sign in only to post or contact']},
+{n:'Human Machines',ty:'Member platform',ch:'Apps',c:'#FF1D37',b:'#0D0D0F',s:'hm',zf:'84% 50%',u:'https://team-hm.com/login',
+ d:'A coaching platform that keeps a client’s diet, training and progress in one place. The system lives behind a secure login, so this is its front door.',
+ k:[['Access','Phone sign-in'],['Language','AR / EN'],['Theme','Dark / Light']],
+ f:['Phone-number login with remember-me','Password recovery flow','One dashboard for diet, training and progress','Language and theme switch on the login screen']}
+
 ];
 /* projects that have a phone screenshot */
 P.forEach(function(p){p.hasM=({mega:1,hm:1,iq:1,yaji:1,alz:1,ego:1,tt:1,off:1,kova:1,dz:1,bn:1})[p.s]||0;});
