@@ -663,6 +663,23 @@ body.light hr.separator {
   top: -50%;
 }
 
+/* Color block slides in from the left on page load */
+@media (prefers-reduced-motion: no-preference) {
+  .home .color-block {
+    animation: color-block-in 1.2s cubic-bezier(.22, 1, .36, 1) .7s backwards;
+  }
+
+  /* Wait until the preloader curtain starts opening */
+  body:has(#preloader:not(.preloaded)) .home .color-block {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes color-block-in {
+  from { translate: -40vw 0; }
+  to { translate: 0 0; }
+}
+
 .home-details-container > img {
   height: calc(100vh - 80px);
   z-index: 111;
