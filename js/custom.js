@@ -12,3 +12,17 @@
     }, 800);
   });
 })();
+
+// Replay the color block slide-in when a new color is picked.
+document.addEventListener("click", function (event) {
+  if (!event.target.closest(".color")) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var block = document.querySelector(".home .color-block");
+  if (!block || !block.animate) return;
+
+  block.animate([{ translate: "-40vw 0" }, { translate: "0 0" }], {
+    duration: 1200,
+    easing: "cubic-bezier(.22, 1, .36, 1)"
+  });
+});
