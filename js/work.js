@@ -53,6 +53,8 @@ P.forEach(function(p){p.hasM=({mega:1,hm:1,iq:1,yaji:1,alz:1,ego:1,tt:1,off:1,ko
 var root=document.getElementById('work'),page=document.getElementById('portfolio');if(!root)return;
 var wk=root.querySelector('.wk'),rail=root.querySelector('.wk-rail ul'),main=root.querySelector('.wk-main');
 var N=P.length,pad=function(i){return (i<9?'0':'')+(i+1);};
+var caseSlug={iq:'iq-academy',yaji:'yagi-logistics',ego:'ego',off:'off-plan',alz:'alzamiliah',tt:'tower-top',dz:'derma-zone',kova:'kova-cafe',bn:'be-nobel',mega:'megawrat',hm:'human-machines'};
+
 var host=function(u){return u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');};
 var st=function(p){return '--p:'+p.c+';--b:'+p.b;};
 var img=function(p,k,alt){var src=(k==='d'&&p.imgD)?p.imgD:'img/work/'+p.s+'-'+k+'.webp';return '<img src="'+src+'" alt="'+p.n+' '+alt+'" loading="lazy" decoding="async">';};
