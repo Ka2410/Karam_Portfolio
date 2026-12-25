@@ -81,7 +81,7 @@ main.innerHTML=P.map(function(p,i){
      '<p class="wk-desc">'+p.d+'</p>'+
      '<div class="wk-facts">'+p.k.map(function(k){return '<div><em>'+k[0]+'</em>'+k[1]+'</div>';}).join('')+'</div>'+
      '<ul class="wk-ft">'+p.f.map(function(f){return '<li>'+f+'</li>';}).join('')+'</ul>'+
-     '<div class="wk-act">'+(p.s==='dz'||p.s==='bn'?'<a class="wk-btn" href="'+p.u+'" target="_blank" rel="noopener"><span>View live website</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" role="button" tabindex="0" data-go="'+i+'">Open preview here ↗</a>':'<a class="wk-btn" role="button" tabindex="0" data-go="'+i+'"><span>Enter the project</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" href="'+p.u+'" target="_blank" rel="noopener">Open live ↗</a>')+'</div>'+
+     '<div class="wk-act">'+(p.s==='iq'||p.s==='dz'||p.s==='bn'?'<a class="wk-btn" href="'+p.u+'" target="_blank" rel="noopener"><span>View live website</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" role="button" tabindex="0" data-go="'+i+'">Open preview here ↗</a>':'<a class="wk-btn" role="button" tabindex="0" data-go="'+i+'"><span>Enter the project</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" href="'+p.u+'" target="_blank" rel="noopener">Open live ↗</a>')+'</div>'+
      '<div class="wk-count"><b>'+pad(i)+'</b> / '+pad(N-1)+'</div>'+
    '</div></section>';
 }).join('');
@@ -102,7 +102,7 @@ P.map(function(p,i){
       '<div class="wk-tags">'+p.ty.split(' · ').map(function(t){return '<i>'+t+'</i>';}).join('')+'</div>'+
       '<h3>'+p.n+'</h3><p>'+p.d+'</p>'+
       '<div class="wk-mstats">'+p.k.map(function(k){return '<div><em>'+k[0]+'</em>'+k[1]+'</div>';}).join('')+'</div>'+
-      '<div class="wk-mbtns">'+(p.s==='dz'||p.s==='bn'?'<a class="wk-btn" href="'+p.u+'" target="_blank" rel="noopener"><span>View live website</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" role="button" tabindex="0" data-go="'+i+'">Preview here ↗</a>':'<a class="wk-btn" role="button" tabindex="0" data-go="'+i+'"><span>Enter project</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" href="'+p.u+'" target="_blank" rel="noopener">Live ↗</a>')+'</div>'+
+      '<div class="wk-mbtns">'+(p.s==='iq'||p.s==='dz'||p.s==='bn'?'<a class="wk-btn" href="'+p.u+'" target="_blank" rel="noopener"><span>View live website</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" role="button" tabindex="0" data-go="'+i+'">Preview here ↗</a>':'<a class="wk-btn" role="button" tabindex="0" data-go="'+i+'"><span>Enter project</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" href="'+p.u+'" target="_blank" rel="noopener">Live ↗</a>')+'</div>'+
     '</div></article>';
 }).join('');
 wk.appendChild(feed);
