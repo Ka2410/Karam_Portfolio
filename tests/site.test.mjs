@@ -20,15 +20,19 @@ test("skip navigation points to a focusable main landmark", async () => {
   assert.match(html, /<main[^>]+id=["']main-content["'][^>]+tabindex=["']-1["']/i);
 });
 
-test("social preview metadata and 1200x630 PNG are present", async () => {
+test("social preview uses a real screenshot of the published portfolio", async () => {
   const html = await read("index.html");
+  const screenshotUrl = "https://image.thum.io/get/width/1200/crop/630/noanimate/https://ka2410.github.io/Karam_Portfolio/";
   assert.match(html, /property=["']og:image["']/i);
+  assert.ok(html.includes(screenshotUrl), "Open Graph image should be a screenshot of the live portfolio");
+  assert.match(html, /name=["\']twitter:image["\'] content=["\']https:\/\/image\.thum\.io\/get\/width\/1200\/crop\/630\/noanimate\/https:\/\/ka2410\.github\.io\/Karam_Portfolio\//i);
   assert.match(html, /name=["']twitter:card["']\s+content=["']summary_large_image["']/i);
-  const image = await readFile(resolve(ROOT, "img/og-image.png"));
-  assert.ok(image.length > 1000);
-  assert.equal(image.subarray(1, 4).toString("ascii"), "PNG");
-  assert.equal(image.readUInt32BE(16), 1200);
-  assert.equal(image.readUInt32BE(20), 630);
+  assert.match(html, /og:image:alt["'] content=["']Real website screenshot/i);
+  const fallback = await readFile(resolve(ROOT, "img/og-image.png"));
+  assert.ok(fallback.length > 1000, "Keep the local preview asset available as a fallback");
+  assert.equal(fallback.subarray(1, 4).toString("ascii"), "PNG");
+  assert.equal(fallback.readUInt32BE(16), 1200);
+  assert.equal(fallback.readUInt32BE(20), 630);
 });
 
 test("Person structured data is valid JSON", async () => {
