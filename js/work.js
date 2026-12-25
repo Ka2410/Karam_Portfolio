@@ -9,7 +9,7 @@ var P=[
  d:'A coaching platform that keeps a client’s diet, training and progress in one place. The system lives behind a secure login, so this is its front door.',
  k:[['Access','Phone sign-in'],['Language','AR / EN'],['Theme','Dark / Light']],
  f:['Phone-number login with remember-me','Password recovery flow','One dashboard for diet, training and progress','Language and theme switch on the login screen']},
-{n:'IQ Academy',ty:'E-learning platform',ch:'Education',c:'#D5B36A',b:'#211B12',s:'iq',imgD:'img/work/iq-d.png',u:'https://iq.edu.sa/',
+{n:'IQ Academy',ty:'E-learning platform',ch:'Education',c:'#30318F',b:'#17172F',s:'iq',imgD:'img/work/iq-d.png',u:'https://iq.edu.sa/',
  d:'A Saudi e-learning platform helping university students access clear course explanations, study bundles and a digital library of translated slides, final reviews and mind maps.',
  k:[['Audience','Saudi university students'],['Content','Courses · study bundles'],['Checkout','Mada · Apple Pay · Tabby · IQ Pay']],
  f:['Browse academic courses and study bundles','Digital library for translated slides, final reviews and mind maps','Instructor profiles and student reviews','FAQ, enrolment and payment journeys']},
