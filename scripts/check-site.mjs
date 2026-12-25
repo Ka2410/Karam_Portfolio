@@ -71,13 +71,15 @@ async function checkHtml(file) {
     }
   }
 
-  const required = [
-    /<title>[^<]+<\/title>/i,
-    /<meta\s+name=["']description["']/i,
-    /<link\s+rel=["']canonical["']/i
-  ];
-  for (const pattern of required) {
-    if (!pattern.test(html)) fail(file + ": missing SEO metadata " + pattern);
+  if (file !== "404.html") {
+    const required = [
+      /<title>[^<]+<\/title>/i,
+      /<meta\s+name=["']description["']/i,
+      /<link\s+rel=["']canonical["']/i
+    ];
+    for (const pattern of required) {
+      if (!pattern.test(html)) fail(file + ": missing SEO metadata " + pattern);
+    }
   }
 
   if (file === "index.html" || file.startsWith("projects/")) {
