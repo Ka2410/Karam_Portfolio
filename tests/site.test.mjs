@@ -88,3 +88,33 @@ test("portfolio-style README and third-party attribution guide are present", asy
   assert.match(attribution, /ThemeForest/);
   assert.match(attribution, /no top-level MIT/i);
 });
+
+test("all selected projects have crawlable case-study pages and sitemap entries", async () => {
+  const slugs = [
+    "iq-academy", "yagi-logistics", "ego", "off-plan", "alzamiliah",
+    "tower-top", "derma-zone", "kova-cafe", "be-nobel", "megawrat", "human-machines"
+  ];
+  const sitemap = await read("sitemap.xml");
+  assert.equal((sitemap.match(/<loc>/g) || []).length, slugs.length + 1);
+  for (const slug of slugs) {
+    const html = await read("projects/" + slug + "/index.html");
+    assert.match(html, /<title>[^<]+<\/title>/i);
+    assert.match(html, /name=["']description["']/i);
+    assert.match(html, /rel=["']canonical["']/i);
+    assert.match(html, /property=["']og:image["']/i);
+    assert.match(html, /name=["']twitter:card["'][^>]*summary_large_image/i);
+    assert.ok(sitemap.includes("https://ka2410.github.io/Karam_Portfolio/projects/" + slug + "/"));
+    const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+    assert.ok(match, slug + " should expose structured data");
+    const data = JSON.parse(match[1]);
+    assert.equal(data.creator.name, "Karam Rabie");
+  }
+});
+
+test("portfolio project rail links to its crawlable case-study pages", async () => {
+  const work = await read("js/work.js");
+  assert.match(work, /Read project case study/);
+  for (const slug of ["iq-academy", "yagi-logistics", "ego", "off-plan", "alzamiliah", "tower-top", "derma-zone", "kova-cafe", "be-nobel", "megawrat", "human-machines"]) {
+    assert.ok(work.includes("'" + slug + "'"), "Project slug " + slug + " should be mapped from its card");
+  }
+});

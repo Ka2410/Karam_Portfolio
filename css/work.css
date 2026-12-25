@@ -179,3 +179,6 @@ body.light .wk-rail li[data-i]:hover,body.light .wk-rail li[data-i].on{color:#11
   body.light .wk-card{border-color:rgba(0,0,0,.08);box-shadow:0 14px 34px -18px rgba(0,0,0,.4)}
 }
 
+
+/* Search-friendly project detail links */
+.wk-case-study{display:inline-flex;align-items:center;margin-top:16px;color:var(--p,#ffb400);font-size:12px;font-weight:700;letter-spacing:.04em;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px;transition:opacity .2s ease,transform .2s ease}.wk-case-study:hover{opacity:.75;transform:translateX(3px)}.wk-case-study:focus-visible{outline:2px solid currentColor;outline-offset:4px}

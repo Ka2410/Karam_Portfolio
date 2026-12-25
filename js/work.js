@@ -53,6 +53,8 @@ P.forEach(function(p){p.hasM=({mega:1,hm:1,iq:1,yaji:1,alz:1,ego:1,tt:1,off:1,ko
 var root=document.getElementById('work'),page=document.getElementById('portfolio');if(!root)return;
 var wk=root.querySelector('.wk'),rail=root.querySelector('.wk-rail ul'),main=root.querySelector('.wk-main');
 var N=P.length,pad=function(i){return (i<9?'0':'')+(i+1);};
+var caseSlug={iq:'iq-academy',yaji:'yagi-logistics',ego:'ego',off:'off-plan',alz:'alzamiliah',tt:'tower-top',dz:'derma-zone',kova:'kova-cafe',bn:'be-nobel',mega:'megawrat',hm:'human-machines'};
+
 var host=function(u){return u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');};
 var st=function(p){return '--p:'+p.c+';--b:'+p.b;};
 var img=function(p,k,alt){var src=(k==='d'&&p.imgD)?p.imgD:'img/work/'+p.s+'-'+k+'.webp';return '<img src="'+src+'" alt="'+p.n+' '+alt+'" loading="lazy" decoding="async">';};
@@ -81,7 +83,7 @@ main.innerHTML=P.map(function(p,i){
      '<p class="wk-desc">'+p.d+'</p>'+
      '<div class="wk-facts">'+p.k.map(function(k){return '<div><em>'+k[0]+'</em>'+k[1]+'</div>';}).join('')+'</div>'+
      '<ul class="wk-ft">'+p.f.map(function(f){return '<li>'+f+'</li>';}).join('')+'</ul>'+
-     '<div class="wk-act">'+(p.s==='iq'||p.s==='dz'||p.s==='bn'?'<a class="wk-btn" href="'+p.u+'" target="_blank" rel="noopener"><span>View live website</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" role="button" tabindex="0" data-go="'+i+'">Open preview here ↗</a>':'<a class="wk-btn" role="button" tabindex="0" data-go="'+i+'"><span>Enter the project</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" href="'+p.u+'" target="_blank" rel="noopener">Open live ↗</a>')+'</div>'+
+     '<div class="wk-act">'+(p.s==='iq'||p.s==='dz'||p.s==='bn'?'<a class="wk-btn" href="'+p.u+'" target="_blank" rel="noopener"><span>View live website</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" role="button" tabindex="0" data-go="'+i+'">Open preview here ↗</a>':'<a class="wk-btn" role="button" tabindex="0" data-go="'+i+'"><span>Enter the project</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" href="'+p.u+'" target="_blank" rel="noopener">Open live ↗</a>')+'<a class="wk-case-study" href="projects/'+caseSlug[p.s]+'/">Read project case study ↗</a></div>'+
      '<div class="wk-count"><b>'+pad(i)+'</b> / '+pad(N-1)+'</div>'+
    '</div></section>';
 }).join('');
@@ -102,7 +104,7 @@ P.map(function(p,i){
       '<div class="wk-tags">'+p.ty.split(' · ').map(function(t){return '<i>'+t+'</i>';}).join('')+'</div>'+
       '<h3>'+p.n+'</h3><p>'+p.d+'</p>'+
       '<div class="wk-mstats">'+p.k.map(function(k){return '<div><em>'+k[0]+'</em>'+k[1]+'</div>';}).join('')+'</div>'+
-      '<div class="wk-mbtns">'+(p.s==='iq'||p.s==='dz'||p.s==='bn'?'<a class="wk-btn" href="'+p.u+'" target="_blank" rel="noopener"><span>View live website</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" role="button" tabindex="0" data-go="'+i+'">Preview here ↗</a>':'<a class="wk-btn" role="button" tabindex="0" data-go="'+i+'"><span>Enter project</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" href="'+p.u+'" target="_blank" rel="noopener">Live ↗</a>')+'</div>'+
+      '<div class="wk-mbtns">'+(p.s==='iq'||p.s==='dz'||p.s==='bn'?'<a class="wk-btn" href="'+p.u+'" target="_blank" rel="noopener"><span>View live website</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" role="button" tabindex="0" data-go="'+i+'">Preview here ↗</a>':'<a class="wk-btn" role="button" tabindex="0" data-go="'+i+'"><span>Enter project</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" href="'+p.u+'" target="_blank" rel="noopener">Live ↗</a>')+'<a class="wk-case-study" href="projects/'+caseSlug[p.s]+'/">Read project case study ↗</a></div>'+
     '</div></article>';
 }).join('');
 wk.appendChild(feed);
