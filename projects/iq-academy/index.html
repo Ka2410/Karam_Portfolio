@@ -33,122 +33,9 @@
 <link href="../../css/font-awesome.min.css" rel="stylesheet">
 <link href="../../css/style.css" rel="stylesheet">
 <link href="../../css/skins/yellow.css" rel="stylesheet">
-<link rel="alternate stylesheet" type="text/css" title="blue" href="../../css/skins/blue.css">
-<link rel="alternate stylesheet" type="text/css" title="green" href="../../css/skins/green.css">
-<link rel="alternate stylesheet" type="text/css" title="yellow" href="../../css/skins/yellow.css">
-<link rel="alternate stylesheet" type="text/css" title="blueviolet" href="../../css/skins/blueviolet.css">
-<link rel="alternate stylesheet" type="text/css" title="goldenrod" href="../../css/skins/goldenrod.css">
-<link rel="alternate stylesheet" type="text/css" title="magenta" href="../../css/skins/magenta.css">
-<link rel="alternate stylesheet" type="text/css" title="orange" href="../../css/skins/orange.css">
-<link rel="alternate stylesheet" type="text/css" title="purple" href="../../css/skins/purple.css">
-<link rel="alternate stylesheet" type="text/css" title="red" href="../../css/skins/red.css">
-<link rel="alternate stylesheet" type="text/css" title="yellowgreen" href="../../css/skins/yellowgreen.css">
-<link rel="stylesheet" type="text/css" href="../../css/styleswitcher.css">
-<link rel="stylesheet" href="../../css/case-study.css?v=20261230e">
+<link rel="stylesheet" href="../../css/case-study.css?v=20261230f">
 </head>
 <body class="dark">
-<!-- Live Style Switcher Starts - demo only -->
-    <div id="switcher" class="">
-      <div class="content-switcher">
-        <h4>COLOR SWITCHER</h4>
-        <ul>
-          <li>
-            <a href="#" onclick="setActiveStyleSheet('purple');" title="purple" class="color">
-              <img src="../../img/styleswitcher/purple.png" alt="purple">
-            </a>
-          </li>
-          <li>
-            <a href="#" onclick="setActiveStyleSheet('red');" title="red" class="color">
-              <img src="../../img/styleswitcher/red.png" alt="red">
-            </a>
-          </li>
-          <li>
-            <a href="#" onclick="setActiveStyleSheet('blueviolet');" title="blueviolet" class="color">
-              <img src="../../img/styleswitcher/blueviolet.png" alt="blueviolet">
-            </a>
-          </li>
-          <li>
-            <a href="#" onclick="setActiveStyleSheet('blue');" title="blue" class="color">
-              <img src="../../img/styleswitcher/blue.png" alt="blue">
-            </a>
-          </li>
-          <li>
-            <a href="#" onclick="setActiveStyleSheet('goldenrod');" title="goldenrod" class="color">
-              <img src="../../img/styleswitcher/goldenrod.png" alt="goldenrod">
-            </a>
-          </li>
-          <li>
-            <a href="#" onclick="setActiveStyleSheet('magenta');" title="magenta" class="color">
-              <img src="../../img/styleswitcher/magenta.png" alt="magenta">
-            </a>
-          </li>
-          <li>
-            <a href="#" onclick="setActiveStyleSheet('yellowgreen');" title="yellowgreen" class="color">
-              <img src="../../img/styleswitcher/yellowgreen.png" alt="yellowgreen">
-            </a>
-          </li>
-          <li>
-            <a href="#" onclick="setActiveStyleSheet('orange');" title="orange" class="color">
-              <img src="../../img/styleswitcher/orange.png" alt="orange">
-            </a>
-          </li>
-          <li>
-            <a href="#" onclick="setActiveStyleSheet('green');" title="green" class="color">
-              <img src="../../img/styleswitcher/green.png" alt="green">
-            </a>
-          </li>
-          <li>
-            <a href="#" onclick="setActiveStyleSheet('yellow');" title="yellow" class="color">
-              <img src="../../img/styleswitcher/yellow.png" alt="yellow">
-            </a>
-          </li>
-        </ul>
-        <h4>MODE</h4>
-        <div class="mode-switch">
-          <button type="button" id="mode-dark" class="active">Dark</button>
-          <button type="button" id="mode-light">Light</button>
-        </div>
-        <div class="transition-wrap">
-        <h4>TRANSITION DIRECTION</h4>
-        <div class="flex justify-between transition-direction">
-          <div id="cornertopleft">
-            <div class="arrow cornertopleft"></div>
-          </div>
-          <div class="active" id="top">
-            <div class="arrow top"></div>
-          </div>
-          <div id="cornertopright">
-            <div class="arrow cornertopright"></div>
-          </div>
-        </div>
-        <div class="flex justify-between transition-direction">
-          <div id="left">
-            <div class="arrow left"></div>
-          </div>
-          <div id="right">
-            <div class="arrow right"></div>
-          </div>
-        </div>
-        <div class="flex justify-between transition-direction">
-          <div id="cornerbottomleft">
-            <div class="arrow cornerbottomleft"></div>
-          </div>
-          <div id="bottom">
-            <div class="arrow bottom"></div>
-          </div>
-          <div id="cornerbottomright">
-            <div class="arrow cornerbottomright"></div>
-          </div>
-        </div>
-        <span>Navigate between sections to see the effect.</span>
-        </div>
-        <div id="hideSwitcher">&times;</div>
-      </div>
-    </div>
-    <div id="showSwitcher" class="styleSecondColor">
-      <i class="fa fa-cog fa-spin"></i>
-    </div>
-    <!-- Live Style Switcher Ends - demo only -->
 <header class="header" id="navbar-collapse-toggle">
   <ul id="desktop-nav" class="icon-menu d-none d-lg-block" aria-label="Main navigation">
     <li class="icon-box desktop-nav-element"><a href="../../#home" aria-label="Home"><i class="fa fa-home"></i><div><h2>Home</h2></div></a></li>
@@ -218,22 +105,21 @@
 </main>
 <footer><span>KARAM RABIE · FULL-STACK DEVELOPER</span><a href="../../#portfolio">Back to portfolio <i class="fa fa-arrow-up"></i></a></footer>
 <script src="../../js/jquery-3.7.1.min.js"></script>
-<script src="../../js/styleswitcher.js"></script>
 <script>
 (function(){
+  var darkButton=document.getElementById('mode-dark');
+  var lightButton=document.getElementById('mode-light');
   function setMode(light){
     document.body.classList.toggle('light',light);
-    var d=document.getElementById('mode-dark'),l=document.getElementById('mode-light');
-    if(d&&l){d.classList.toggle('active',!light);l.classList.toggle('active',light);}
-    try{localStorage.setItem('mode',light?'light':'dark');}catch(e){}
+    if(darkButton) darkButton.classList.toggle('active',!light);
+    if(lightButton) lightButton.classList.toggle('active',light);
+    try{localStorage.setItem('mode',light?'light':'dark');}catch(error){}
   }
-  var mode=null;try{mode=localStorage.getItem('mode');}catch(e){}
-  setMode(mode==='light');
-  document.getElementById('mode-dark').addEventListener('click',function(){setMode(false);});
-  document.getElementById('mode-light').addEventListener('click',function(){setMode(true);});
-  var sw=document.getElementById('switcher'),show=document.getElementById('showSwitcher');
-  show.addEventListener('click',function(){sw.style.display='block';show.style.display='none';});
-  document.getElementById('hideSwitcher').addEventListener('click',function(){sw.style.display='none';show.style.display='block';});
+  var savedMode=null;
+  try{savedMode=localStorage.getItem('mode');}catch(error){}
+  setMode(savedMode==='light');
+  if(darkButton) darkButton.addEventListener('click',function(){setMode(false);});
+  if(lightButton) lightButton.addEventListener('click',function(){setMode(true);});
 })();
 </script>
 <script>
