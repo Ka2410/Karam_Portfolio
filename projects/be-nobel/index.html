@@ -28,7 +28,7 @@
 <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700,800,900" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet">
 <link rel="stylesheet" href="../../css/font-awesome.min.css">
-<link rel="stylesheet" href="../../css/case-study.css?v=20261230c">
+<link rel="stylesheet" href="../../css/case-study.css?v=20261230d">
 </head>
 <body>
     <div id="switcher" class="">
@@ -115,6 +115,14 @@
       <a class="social-icon" href="https://github.com/Ka2410" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fa fa-github"></i></a>
     </div>
   </section>
+<div class="inputmobile" id="inputmobile">
+  <ul class="list-unstyled" id="mobile-nav" aria-label="Main navigation">
+    <li class="mobile-nav-element"><a href="../../#home" aria-label="Home"><div><i class="fa fa-home"></i><span>Home</span></div></a></li>
+    <li class="mobile-nav-element"><a href="../../#about" aria-label="About"><div><i class="fa fa-user"></i><span>About</span></div></a></li>
+    <li class="mobile-nav-element active"><a href="../../#portfolio" aria-label="Portfolio" aria-current="page"><div><i class="fa fa-folder-open"></i><span>Portfolio</span></div></a></li>
+    <li class="mobile-nav-element"><a href="../../#contact" aria-label="Contact"><div><i class="fa fa-envelope-open"></i><span>Contact</span></div></a></li>
+  </ul>
+</div>
 </main>
 <footer><span>KARAM RABIE · FULL-STACK DEVELOPER</span><a href="../../#portfolio">Back to portfolio <i class="fa fa-arrow-up"></i></a></footer>
 <script>
@@ -141,6 +149,30 @@
   var sw=document.getElementById('switcher'),show=document.getElementById('showSwitcher');
   show.addEventListener('click',function(){sw.style.display='block';show.style.display='none';});
   document.getElementById('hideSwitcher').addEventListener('click',function(){sw.style.display='none';show.style.display='block';});
+})();
+</script>
+<script>
+(function(){
+  var bar=document.getElementById('inputmobile'),ul=document.getElementById('mobile-nav');
+  if(!bar||!ul)return;
+  var NS='http://www.w3.org/2000/svg',D=57,HW=78,PUCK=66;
+  var svg=document.createElementNS(NS,'svg'),fill=document.createElementNS(NS,'path'),line=document.createElementNS(NS,'path');
+  svg.setAttribute('class','tb-bg');svg.setAttribute('aria-hidden','true');
+  fill.setAttribute('class','tb-fill');line.setAttribute('class','tb-line');
+  svg.appendChild(fill);svg.appendChild(line);
+  var puck=document.createElement('span');puck.className='tb-puck';
+  bar.insertBefore(svg,ul);bar.insertBefore(puck,ul);
+  function draw(){
+    var li=ul.querySelector('.mobile-nav-element.active');if(!li||!bar.clientWidth)return;
+    var r=li.getBoundingClientRect(),b=bar.getBoundingClientRect(),x=r.left-b.left+r.width/2;
+    var W=bar.clientWidth,hw=HW,H=bar.clientHeight;
+    if(x-hw<2)hw=x-2;if(W-x-hw<2)hw=W-x-2;
+    var top='H'+(x-hw)+' C'+(x-hw*0.45)+',0 '+(x-hw*0.7)+','+D+' '+x+','+D+' C'+(x+hw*0.7)+','+D+' '+(x+hw*0.45)+',0 '+(x+hw)+',0 H'+W;
+    fill.setAttribute('d','M-4,'+(H+4)+' V0 '+top+' H'+(W+4)+' V'+(H+4)+' Z');
+    line.setAttribute('d','M0,0 '+top);
+    puck.style.transform='translateX('+(x-PUCK/2)+'px)';
+  }
+  window.addEventListener('resize',draw);window.addEventListener('load',draw);draw();
 })();
 </script>
 </body>

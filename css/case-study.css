@@ -619,3 +619,67 @@ body.light .resume-box li:after { border-left-color: #ddd; }
   body.light .header ul.icon-menu li.icon-box { background: transparent; }
   #showSwitcher { top: 320px; width: 44px; height: 44px; }
 }
+
+/* Mobile tab bar: exact main-portfolio structure (wave notch + floating puck) */
+#inputmobile { display: none; }
+@media (max-width: 991.98px) {
+  .header { display: none; }
+  #showSwitcher { display: none !important; }
+  #inputmobile, body.light #inputmobile {
+    position: fixed; left: 0; right: 0; top: auto; z-index: 1000;
+    bottom: 0; height: calc(68px + env(safe-area-inset-bottom, 0px));
+    margin: 0; padding: 0; display: block;
+    background: none; border: 0; border-radius: 0; box-shadow: none;
+    filter: drop-shadow(0 -6px 14px rgba(0,0,0,.4));
+  }
+  .tb-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .tb-fill { fill: #070707; }
+  body.light .tb-fill { fill: #f2f2f2; }
+  .tb-line { fill: none; stroke: rgba(255,255,255,.16); stroke-width: 1; }
+  body.light .tb-line { stroke: rgba(0,0,0,.14); }
+  .tb-puck {
+    position: absolute; left: 0; top: -21px; width: 66px; height: 66px; border-radius: 50%;
+    background: #070707; pointer-events: none; will-change: transform;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 0 18px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  body.light .tb-puck { background: #f2f2f2; box-shadow: 0 0 0 1px rgba(0,0,0,.14), 0 0 18px color-mix(in srgb, var(--accent) 22%, transparent); }
+  #mobile-nav {
+    position: absolute; left: 0; right: 0; top: 0; height: 68px;
+    padding: 0 34px; margin: 0; background: none;
+    display: flex; align-items: center; z-index: 2; list-style: none;
+  }
+  #mobile-nav li { padding: 0; flex: 1; display: flex; justify-content: center; align-items: center; position: relative; }
+  #mobile-nav li a { text-decoration: none; display: block; }
+  .mobile-nav-element { font-size: 0; -webkit-tap-highlight-color: transparent; }
+  .mobile-nav-element > a > div {
+    padding: 0; display: flex; justify-content: center; align-items: center;
+    width: 46px; height: 46px; border-radius: 50%; background: none;
+    transition: transform .42s cubic-bezier(.3,1.35,.5,1);
+  }
+  .mobile-nav-element > a > div span { display: none; }
+  .mobile-nav-element > a > div i { font-size: 20px; line-height: 1; color: #c9c9c9; transition: color .3s, transform .3s; }
+  body.light .mobile-nav-element > a > div i { color: #666; }
+  .mobile-nav-element.active > a > div { transform: translateY(-22px); }
+  .mobile-nav-element.active > a > div i { color: var(--accent); transform: scale(1.18); }
+  body { padding-bottom: 110px; }
+  /* switcher as bottom sheet, like main mobile */
+  #switcher {
+    top: calc(96px + env(safe-area-inset-top, 0px)); bottom: auto; left: 50%;
+    transform: translateX(-50%); width: min(92vw, 340px); border-radius: 22px; z-index: 1001;
+    max-height: calc(100vh - 230px); overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,.6);
+  }
+}
+
+/* Page division following the main portfolio logic:
+   centered title-section with ghost word, centered section heads, separators */
+.hero { text-align: center; padding: 80px 0 50px; }
+.hero .title-bg { left: 50%; transform: translateX(-50%); }
+.hero .intro { margin: 0 auto; }
+.hero .actions, .hero .skill-tags { justify-content: center; }
+.crumb { justify-content: center; }
+.details > div, .journey { text-align: center; }
+.details .eyebrow, .journey .eyebrow { text-align: center; }
+.details .features { text-align: left; }
+.resume-box { text-align: left; max-width: 760px; margin: 0 auto; }
+.next { text-align: center; }
+.next .actions { justify-content: center; }
