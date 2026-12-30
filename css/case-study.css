@@ -516,3 +516,106 @@ footer a:hover { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   .header ul.icon-menu li.icon-box, .header .icon-box h2 { transition: none; }
 }
+
+/* Color switcher + mode: same customization as the main portfolio */
+#switcher {
+  background: #fff;
+  position: fixed;
+  display: none;
+  top: 100px;
+  left: 0;
+  direction: ltr;
+  z-index: 20;
+  width: 220px;
+  border-radius: 0 5px 5px 0;
+  font-family: 'Open Sans', Arial, sans-serif;
+  box-shadow: 0 0 4px rgba(51,51,51,.2);
+  padding: 15px 20px;
+}
+#switcher h4 {
+  padding: 5px 0;
+  border-bottom: #ccc 1px solid;
+  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: bold;
+  color: #333;
+  margin: 0 0 10px;
+}
+#switcher ul { padding: 0; margin: 20px 0; }
+#switcher ul li { display: inline-block; margin: 0 4px 8px 0; }
+#switcher ul li a img { width: 30px; display: block; }
+#switcher .mode-switch { display: flex; gap: 8px; margin: 12px 0 18px; }
+#switcher .mode-switch button {
+  flex: 1;
+  padding: 8px 0;
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #333;
+  border-radius: 20px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#switcher .mode-switch button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+#hideSwitcher {
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  font-size: 22px;
+  line-height: 1;
+  color: #333;
+  cursor: pointer;
+}
+#showSwitcher {
+  z-index: 20;
+  position: fixed;
+  left: 0;
+  top: 210px;
+  background: #fff;
+  width: 50px;
+  height: 50px;
+  border-radius: 0 5px 5px 0;
+  box-shadow: 0 0 4px rgba(51,51,51,.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+#showSwitcher i { color: var(--accent); font-size: 22px; }
+
+/* Light mode, mirroring body.light on the main portfolio */
+body.light {
+  --bg: #fff;
+  --panel: #eee;
+  --panel-2: #eee;
+  --ink: #666;
+  --muted: #666;
+  --line: #ddd;
+  color-scheme: light;
+}
+body.light h1, body.light h2, body.light h3, body.light .brand,
+body.light .fact strong, body.light .project-nav strong,
+body.light .resume-box h5, body.light .crumb [aria-current] { color: #666; }
+body.light .title-bg { color: rgba(0,0,0,.06); }
+body.light .button { color: #666; }
+body.light .button:hover, body.light .button:focus-visible { color: #fff; }
+body.light .button.ghost { border-color: rgba(0,0,0,.25); }
+body.light .skill-tag { border-color: rgba(0,0,0,.18); background: rgba(0,0,0,.03); color: #666; }
+body.light .preview, body.light .next, body.light .journey-step { background: rgba(0,0,0,.02); }
+body.light .features li { color: #666; }
+body.light .header ul.icon-menu li.icon-box { background: #eee; }
+body.light .header ul.icon-menu li.icon-box i { color: #666; }
+body.light .header ul.icon-menu li.icon-box.active,
+body.light .header ul.icon-menu li.icon-box:hover { background: var(--accent); }
+body.light .header ul.icon-menu li.icon-box.active i,
+body.light .header ul.icon-menu li.icon-box:hover i { color: #fff; }
+body.light .social-icon { background: #eee; color: #666; }
+body.light .social-icon:hover { background: var(--accent); color: #fff; }
+body.light .resume-box .time { background: #eee; color: #666; }
+body.light .resume-box li:after { border-left-color: #ddd; }
+@media (max-width: 991px) {
+  body.light .header { background: #eee; }
+  body.light .header ul.icon-menu li.icon-box { background: transparent; }
+  #showSwitcher { top: 320px; width: 44px; height: 44px; }
+}
