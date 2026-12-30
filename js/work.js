@@ -131,7 +131,7 @@ if(want)window.addEventListener('load',function(){
   var el=window.matchMedia('(max-width: 991.98px)').matches?feed.querySelectorAll('.wk-card')[i]:document.getElementById('sc'+i);
   el.classList.add('in');el.querySelector('.wk-case-study').click();
   setTimeout(function(){el.scrollIntoView({block:'start'});},300);
-  history.replaceState(history.state,'',location.pathname+'#portfolio');
+  window.history.replaceState(window.history.state,'',location.pathname+'#portfolio');
 });
 
 /* ───────────── LIVE OVERLAY ───────────── */
