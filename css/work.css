@@ -182,3 +182,12 @@ body.light .wk-rail li[data-i]:hover,body.light .wk-rail li[data-i].on{color:#11
 
 /* Search-friendly project detail links */
 .wk-case-study{display:inline-flex;align-items:center;margin-top:16px;color:var(--p,#ffb400);font-size:12px;font-weight:700;letter-spacing:.04em;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px;transition:opacity .2s ease,transform .2s ease}.wk-case-study:hover{opacity:.75;transform:translateX(3px)}.wk-case-study:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+/* case study shown inside the portfolio: same accent, type and list rhythm */
+.wk-flow{display:none;list-style:none;margin:0 0 26px;padding:0;counter-reset:step;text-align:start}
+.wk-flow li{counter-increment:step;position:relative;padding:0 0 14px 40px;font:400 13px/1.6 'Poppins',sans-serif;color:#d2d2d2}
+.wk-flow li:before{content:counter(step);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--p);color:#fff;font:700 11px/23px 'Poppins',sans-serif;text-align:center}
+.wk-flow li:not(:last-child):after{content:'';position:absolute;left:13px;top:30px;bottom:3px;width:1px;background:rgba(255,255,255,.14)}
+.wk-flow b{display:block;font-weight:700;color:#fff}
+.cs>.wk-flow,.cs .wk-swap>.wk-flow{display:block}
+.cs .wk-swap>.wk-ft{display:none}

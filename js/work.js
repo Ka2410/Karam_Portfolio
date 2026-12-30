@@ -55,6 +55,10 @@ var wk=root.querySelector('.wk'),rail=root.querySelector('.wk-rail ul'),main=roo
 var N=P.length,pad=function(i){return (i<9?'0':'')+(i+1);};
 var caseSlug={iq:'iq-academy',yaji:'yagi-logistics',ego:'ego',off:'off-plan',alz:'alzamiliah',tt:'tower-top',dz:'derma-zone',kova:'kova-cafe',bn:'be-nobel',mega:'megawrat',hm:'human-machines'};
 
+/* user-journey steps shown in place, inside the portfolio */
+var STEPS={"iq":[["Discover","Students browse academic courses and study bundles by subject."],["Learn","Translated slides, final reviews and mind maps live in one digital library."],["Enrol","Enrolment and payment journeys support Mada, Apple Pay, Tabby and IQ Pay."]],"yaji":[["Explore","Businesses review storage, transport and delivery services in one place."],["Understand","A four-stage shipment journey explains intake through final delivery."],["Enquire","Clear B2B contact paths turn interest into a service enquiry."]],"ego":[["Play","A character-select hero invites visitors to drag between looks."],["Shop","Filters, bag and wishlist keep the storefront familiar and fast to use."],["Choose","Lookbook and size guide help visitors pick the right piece."]],"off":[["Search","Visitors filter projects by price, area and sale or rent."],["Compare","Map view, project cards, deals and resale listings sit side by side."],["Enquire","Off Plan+ requests and floating call or WhatsApp actions close the loop."]],"alz":[["Arrive","A full-screen aerial video introduces the developer and its project."],["Check","Each project shows availability status, a map pin and a detail page."],["Contact","Company profile download and contact form support serious enquiries."]],"tt":[["See the craft","A full-bleed luxury interior leads with “We build the details”."],["Trust","Profile, advantages, core strengths and services build the case."],["Ask","Request-a-quote and expert consultation actions are always within reach."]],"dz":[["Meet","Clinic introduction and medical team profiles establish trust first."],["Explore","Treatments, patient results, reviews and FAQs answer the next questions."],["Book","Appointment requests flow into direct WhatsApp contact."]],"kova":[["Feel","Video, ambient sound and the K·O·V·A story set the mood."],["Browse","Coffee, non-coffee and dessert menus keep the visit practical."],["Reserve","Date, time and guests lead to a WhatsApp-confirmed table."]],"bn":[["Connect","The homepage introduces the coach and her approach in her own voice."],["Understand","Sessions, programs and reflections each get a dedicated page."],["Start","Clear session discovery ends in direct WhatsApp contact."]],"mega":[["Browse","Classifieds are organised by district across seven categories."],["Hire","A rated services directory connects residents with tradespeople directly."],["Stay updated","Push notifications and installable PWA access keep it on the home screen."]],"hm":[["Sign in","Phone-number login with remember-me protects the member area."],["Track","Diet, training and progress live in one dashboard."],["Personalise","Language and dark or light theme switch from the login screen."]]};
+var flow=function(p){return '<ol class="wk-flow" id="__ID__">'+STEPS[p.s].map(function(s){return '<li><b>'+s[0]+'</b>'+s[1]+'</li>';}).join('')+'</ol>';};
+var more=function(p,id){return '<a class="wk-case-study" href="projects/'+caseSlug[p.s]+'/" aria-expanded="false" aria-controls="'+id+'">Read project case study ↓</a>';};
 var host=function(u){return u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');};
 var st=function(p){return '--p:'+p.c+';--b:'+p.b;};
 var img=function(p,k,alt){var src=(k==='d'&&p.imgD)?p.imgD:'img/work/'+p.s+'-'+k+'.webp';return '<img src="'+src+'" alt="'+p.n+' '+alt+'" loading="lazy" decoding="async">';};
@@ -82,8 +86,8 @@ main.innerHTML=P.map(function(p,i){
      '<h3 class="wk-name">'+p.n+'</h3>'+
      '<p class="wk-desc">'+p.d+'</p>'+
      '<div class="wk-facts">'+p.k.map(function(k){return '<div><em>'+k[0]+'</em>'+k[1]+'</div>';}).join('')+'</div>'+
-     '<ul class="wk-ft">'+p.f.map(function(f){return '<li>'+f+'</li>';}).join('')+'</ul>'+
-     '<div class="wk-act">'+(p.s==='iq'||p.s==='dz'||p.s==='bn'?'<a class="wk-btn" href="'+p.u+'" target="_blank" rel="noopener"><span>View live website</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" role="button" tabindex="0" data-go="'+i+'">Open preview here ↗</a>':'<a class="wk-btn" role="button" tabindex="0" data-go="'+i+'"><span>Enter the project</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" href="'+p.u+'" target="_blank" rel="noopener">Open live ↗</a>')+'<a class="wk-case-study" href="projects/'+caseSlug[p.s]+'/">Read project case study ↗</a></div>'+
+     '<div class="wk-swap"><ul class="wk-ft">'+p.f.map(function(f){return '<li>'+f+'</li>';}).join('')+'</ul>'+flow(p).replace('__ID__','flow-d'+i)+'</div>'+
+     '<div class="wk-act">'+(p.s==='iq'||p.s==='dz'||p.s==='bn'?'<a class="wk-btn" href="'+p.u+'" target="_blank" rel="noopener"><span>View live website</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" role="button" tabindex="0" data-go="'+i+'">Open preview here ↗</a>':'<a class="wk-btn" role="button" tabindex="0" data-go="'+i+'"><span>Enter the project</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" href="'+p.u+'" target="_blank" rel="noopener">Open live ↗</a>')+''+more(p,'flow-d'+i)+'</div>'+
      '<div class="wk-count"><b>'+pad(i)+'</b> / '+pad(N-1)+'</div>'+
    '</div></section>';
 }).join('');
@@ -104,10 +108,31 @@ P.map(function(p,i){
       '<div class="wk-tags">'+p.ty.split(' · ').map(function(t){return '<i>'+t+'</i>';}).join('')+'</div>'+
       '<h3>'+p.n+'</h3><p>'+p.d+'</p>'+
       '<div class="wk-mstats">'+p.k.map(function(k){return '<div><em>'+k[0]+'</em>'+k[1]+'</div>';}).join('')+'</div>'+
-      '<div class="wk-mbtns">'+(p.s==='iq'||p.s==='dz'||p.s==='bn'?'<a class="wk-btn" href="'+p.u+'" target="_blank" rel="noopener"><span>View live website</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" role="button" tabindex="0" data-go="'+i+'">Preview here ↗</a>':'<a class="wk-btn" role="button" tabindex="0" data-go="'+i+'"><span>Enter project</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" href="'+p.u+'" target="_blank" rel="noopener">Live ↗</a>')+'<a class="wk-case-study" href="projects/'+caseSlug[p.s]+'/">Read project case study ↗</a></div>'+
+      flow(p).replace('__ID__','flow-m'+i)+
+      '<div class="wk-mbtns">'+(p.s==='iq'||p.s==='dz'||p.s==='bn'?'<a class="wk-btn" href="'+p.u+'" target="_blank" rel="noopener"><span>View live website</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" role="button" tabindex="0" data-go="'+i+'">Preview here ↗</a>':'<a class="wk-btn" role="button" tabindex="0" data-go="'+i+'"><span>Enter project</span><span class="wk-btn-i fa fa-arrow-right"></span></a><a class="wk-live" href="'+p.u+'" target="_blank" rel="noopener">Live ↗</a>')+''+more(p,'flow-m'+i)+'</div>'+
     '</div></article>';
 }).join('');
 wk.appendChild(feed);
+
+/* ───────────── CASE STUDY (in place) ───────────── */
+wk.addEventListener('click',function(e){
+  var a=e.target.closest('.wk-case-study');
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return; /* new tab still opens the standalone page */
+  e.preventDefault();
+  var open=a.closest('.wk-info,.wk-body').classList.toggle('cs');
+  a.setAttribute('aria-expanded',open);
+  a.textContent=open?'Back to features ↑':'Read project case study ↓';
+});
+
+/* links to projects/<slug>/ land here, on that project with its case study open */
+var want=(location.search.match(/[?&]case=([a-z-]+)/)||[])[1];
+if(want)window.addEventListener('load',function(){
+  var i=P.map(function(p){return caseSlug[p.s];}).indexOf(want);if(i<0)return;
+  var el=window.matchMedia('(max-width: 991.98px)').matches?feed.querySelectorAll('.wk-card')[i]:document.getElementById('sc'+i);
+  el.classList.add('in');el.querySelector('.wk-case-study').click();
+  setTimeout(function(){el.scrollIntoView({block:'start'});},300);
+  history.replaceState(history.state,'',location.pathname+'#portfolio');
+});
 
 /* ───────────── LIVE OVERLAY ───────────── */
 var live=document.createElement('div');live.className='wk-live-ov';
